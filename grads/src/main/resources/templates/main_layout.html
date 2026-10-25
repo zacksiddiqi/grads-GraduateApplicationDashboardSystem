@@ -1,90 +1,85 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title layout:title-pattern="$CONTENT_TITLE | GRADS">GRADS</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <title layout:title-pattern="$CONTENT_TITLE · GRADS">GRADS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 
-<div class="d-flex" id="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+        <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+        <symbol id="i-plus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></symbol>
+        <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M9 10v9"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    </defs>
+</svg>
 
-    <!--Sidebar-->
-    <nav class="sidebar bg-dark d-flex flex-column">
-        <a th:href="@{/}" class="text-white text-decoration-none px-4 py-3 fs-5 fw-semibold">
-            <i class="bi bi-mortarboard-fill me-2"></i>GRADS
-        </a>
-        <hr class="border-secondary my-0">
-
-        <div class="nav-section">Core</div>
-        <ul class="nav flex-column">
-            <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/universities/view}"><i class="bi bi-building me-2"></i>Universities</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/applications/view}"><i class="bi bi-journal-text me-2"></i>Applications</a></li>
-        </ul>
-
-        <div class="nav-section">Tracking</div>
-        <ul class="nav flex-column">
-            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-check2-square me-2"></i>Requirements</a></li>
-            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-person-lines-fill me-2"></i>Recommenders</a></li>
-            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-folder2-open me-2"></i>Documents</a></li>
-
-        </ul>
-
-        <div class="mt-auto border-top border-secondary">
-            <a class="nav-link" href="#"><i class="bi bi-box-arrow-left me-2"></i>Logout</a>
+<div id="app">
+    <aside id="sidebar" aria-label="Main">
+        <div class="brand">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#4be39a" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="#4be39a" fill-opacity=".16" stroke="#4be39a" stroke-opacity=".5" stroke-width="1.5"/><circle cx="29" cy="11.5" r="2.6" fill="#4be39a"/></svg>
+            <div class="brand-text"><div class="brand-name">GRADS</div><div class="brand-sub">Application Tracker</div></div>
         </div>
 
-    </nav>
+        <nav class="nav" aria-label="Sections">
+            <a class="nav-item" th:href="@{/}" title="Overview"
+               th:attr="aria-current=${activePage == 'overview'} ? 'page' : null">
+                <svg class="i"><use href="#i-grid"/></svg><span class="label">Overview</span></a>
+            <a class="nav-item" th:href="@{/deadlines}" title="Deadlines"
+               th:attr="aria-current=${activePage == 'deadlines'} ? 'page' : null">
+                <svg class="i"><use href="#i-calendar"/></svg><span class="label">Deadlines</span></a>
+            <a class="nav-item" th:href="@{/requirements}" title="Requirements"
+               th:attr="aria-current=${activePage == 'requirements'} ? 'page' : null">
+                <svg class="i"><use href="#i-list"/></svg><span class="label">Requirements</span></a>
+            <a class="nav-item" th:href="@{/documents}" title="Documents"
+               th:attr="aria-current=${activePage == 'documents'} ? 'page' : null">
+                <svg class="i"><use href="#i-file"/></svg><span class="label">Documents</span></a>
+        </nav>
 
-    <!-- Main column -->
-    <div class="content flex-grow-1">
+        <div class="side-sep"></div>
+        <a class="btn-add" th:href="@{/applications/new}" title="Add application">
+            <svg class="i"><use href="#i-plus"/></svg><span class="label">Add Application</span></a>
 
-        <header class="bg-white shadow-sm px-4 py-2 d-flex align-items-center justify-content-between">
-            <button class="btn btn-outline-secondary btn-sm" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
-                <i class="bi bi-list"></i>
-            </button>
-            <span class="text-secondary small">Grad Application Dashboard</span>
-        </header>
+        <div class="side-bottom">
+            <button class="side-btn" id="collapse-btn" type="button" data-action="rail" title="Collapse sidebar">
+                <svg class="i"><use href="#i-panel"/></svg><span class="label">Collapse</span></button>
+        </div>
+    </aside>
+    <div id="backdrop" data-action="menu"></div>
 
-        <main class="p-4">
-            <div layout:fragment="content"></div>
-        </main>
+    <div id="main">
+        <div class="page">
+            <div class="topbar">
+                <button class="icon-btn" type="button" data-action="menu" aria-label="Open menu">
+                    <svg class="i"><use href="#i-menu"/></svg></button>
+                <strong>GRADS</strong>
+            </div>
+            <main layout:fragment="content"></main>
+        </div>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    //Collapse Sidebar - Claude
-    const app = document.getElementById('app');
-        if (window.innerWidth < 768) app.classList.add('sidebar-collapsed');
-        document.getElementById('sidebarToggle').addEventListener('click', () => {
-            app.classList.toggle('sidebar-collapsed');
-        });
-    // Highlight the sidebar link for the current page - Claude
-    document.querySelectorAll('.sidebar a.nav-link').forEach(link => {
-        const href = link.getAttribute('href');
-        if (!href || href === '#') return;
-        const path = new URL(link.href).pathname;
-        const here = window.location.pathname;
-        const active = path === '/' ? here === '/' : here.startsWith(path.replace(/\/view$/, ''));
-        if (active) link.classList.add('active');
-    });
 
-</script>
+<div id="toast" role="status" aria-live="polite"></div>
 
-
-
-
-
-
+<script th:src="@{/js/app.js}"></script>
+<th:block layout:fragment="scripts"></th:block>
 </body>
 </html>
-
-
-
