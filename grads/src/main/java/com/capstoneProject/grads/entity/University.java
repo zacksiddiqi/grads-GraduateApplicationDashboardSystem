@@ -1,4 +1,4 @@
-package com.capstoneProject.graps.entity;
+package com.capstoneProject.grads.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

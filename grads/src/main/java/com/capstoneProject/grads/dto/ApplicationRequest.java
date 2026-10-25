@@ -1,7 +1,7 @@
-package com.capstoneProject.graps.dto;
+package com.capstoneProject.grads.dto;
 
-import com.capstoneProject.graps.entity.ApplicationStatus;
-import com.capstoneProject.graps.entity.RouteType;
+import com.capstoneProject.grads.entity.ApplicationStatus;
+import com.capstoneProject.grads.entity.RouteType;
 import lombok.Getter;
 import lombok.Setter;
 

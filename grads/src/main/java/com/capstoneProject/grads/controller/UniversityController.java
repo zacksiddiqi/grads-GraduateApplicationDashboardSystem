@@ -1,7 +1,7 @@
-package com.capstoneProject.graps.controller;
+package com.capstoneProject.grads.controller;
 
-import com.capstoneProject.graps.entity.University;
-import com.capstoneProject.graps.repository.UniversityRepository;
+import com.capstoneProject.grads.entity.University;
+import com.capstoneProject.grads.repository.UniversityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

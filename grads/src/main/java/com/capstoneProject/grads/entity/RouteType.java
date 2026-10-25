@@ -1,4 +1,4 @@
-package com.capstoneProject.graps.entity;
+package com.capstoneProject.grads.entity;
 
 public enum RouteType {
       uni_assist("Uni-assist"),

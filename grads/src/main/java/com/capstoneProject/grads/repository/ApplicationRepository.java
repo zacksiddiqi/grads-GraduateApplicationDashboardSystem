@@ -1,7 +1,7 @@
-package com.capstoneProject.graps.repository;
+package com.capstoneProject.grads.repository;
 
-import com.capstoneProject.graps.entity.Application;
-import com.capstoneProject.graps.entity.ApplicationStatus;
+import com.capstoneProject.grads.entity.Application;
+import com.capstoneProject.grads.entity.ApplicationStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

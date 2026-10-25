@@ -1,16 +1,15 @@
-package com.capstoneProject.graps.controller;
+package com.capstoneProject.grads.controller;
 
-import com.capstoneProject.graps.dto.ApplicationRequest;
-import com.capstoneProject.graps.entity.Application;
-import com.capstoneProject.graps.entity.University;
-import com.capstoneProject.graps.repository.ApplicationRepository;
-import com.capstoneProject.graps.repository.UniversityRepository;
+import com.capstoneProject.grads.dto.ApplicationRequest;
+import com.capstoneProject.grads.entity.Application;
+import com.capstoneProject.grads.entity.University;
+import com.capstoneProject.grads.repository.ApplicationRepository;
+import com.capstoneProject.grads.repository.UniversityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 //map string literal endpoint to controller

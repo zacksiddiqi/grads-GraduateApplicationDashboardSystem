@@ -1,9 +1,9 @@
-package com.capstoneProject.graps.controller;
+package com.capstoneProject.grads.controller;
 
 
-import com.capstoneProject.graps.entity.ApplicationStatus;
-import com.capstoneProject.graps.repository.ApplicationRepository;
-import com.capstoneProject.graps.repository.UniversityRepository;
+import com.capstoneProject.grads.entity.ApplicationStatus;
+import com.capstoneProject.grads.repository.ApplicationRepository;
+import com.capstoneProject.grads.repository.UniversityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
