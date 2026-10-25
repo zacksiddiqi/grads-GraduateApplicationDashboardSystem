@@ -1,6 +1,7 @@
 package com.capstoneProject.grads.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,6 +10,9 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -22,7 +26,7 @@ public class Application {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "university_id", nullable = false)
     private University university;
 
@@ -46,5 +50,41 @@ public class Application {
 
     @Column(columnDefinition = "text")
     private String notes;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    private List<Requirement> requirementsList = new ArrayList<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    private List<Recommender> recommendersList = new ArrayList<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    private List<Documents> documentsList = new ArrayList<>();
+
+    //helper methods for the template files
+    @JsonIgnore
+    public Long getDaysLeft(){
+        return deadline == null ? null : ChronoUnit.DAYS.between(LocalDate.now(), deadline);
+    }
+
+    @JsonIgnore
+    public int getRequirementsCount(){
+        return requirementsList.size();
+    }
+
+    @JsonIgnore
+    public long getCompletedRequirementsCount(){
+        return requirementsList.stream().filter(Requirement::isCompleted).count();
+    }
+
+    @JsonIgnore
+    public int getRequirementsPercent(){
+        return requirementsList.isEmpty() ? 0 : (int) (getCompletedRequirementsCount() * 100 / recommendersList.size());
+    }
 
 }

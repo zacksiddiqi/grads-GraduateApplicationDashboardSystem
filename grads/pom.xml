@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.capstoneProject</groupId>
-	<artifactId>graps</artifactId>
+	<artifactId>grads</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>grads</name>
+	<description>GRADS - Graduate Application Dashboard System</description>
 	<url/>
 	<licenses>
 		<license/>
