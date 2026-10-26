@@ -87,4 +87,42 @@ public class Application {
         return requirementsList.isEmpty() ? 0 : (int) (getCompletedRequirementsCount() * 100 / recommendersList.size());
     }
 
+    @JsonIgnore
+    public String getCode(){
+        return String.format("APP-%04d",id);
+    }
+
+    // is an application period open yet?
+    @JsonIgnore
+    public boolean isOpen(){
+        return status == ApplicationStatus.not_started || status == ApplicationStatus.in_progress;
+    }
+
+    @JsonIgnore
+    public String getDueText(){
+        Long d = getDaysLeft();
+        if (d == null) return "No Deadline";
+        if (!isOpen() && d < 0) return "Closed";
+        if (d == 0) return "Due today";
+        if (d == 1) return "Due tommorow";
+        if (d > 0) return "In " + d + " days";
+        return Math.abs(d) + " days ago";
+    }
+
+    @JsonIgnore
+    public String getDueTone(){
+        Long d = getDaysLeft();
+        if (d == null || !isOpen()) return "t-neutral";
+        if (d <= 7) return "t-critical";
+        if (d <= 21) return "t-warn";
+        return "t-neutral";
+    }
+
+    @JsonIgnore
+    public long getReceivedRecommenderCount(){
+        return recommendersList.stream()
+                .filter(r -> r.getLetterStatus() == LetterStatus.received)
+                .count();
+    }
+
 }
