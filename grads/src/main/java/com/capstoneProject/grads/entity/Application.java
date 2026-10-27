@@ -84,7 +84,7 @@ public class Application {
 
     @JsonIgnore
     public int getRequirementsPercent(){
-        return requirementsList.isEmpty() ? 0 : (int) (getCompletedRequirementsCount() * 100 / recommendersList.size());
+        return requirementsList.isEmpty() ? 0 : (int) (getCompletedRequirementsCount() * 100 / requirementsList.size());
     }
 
     @JsonIgnore

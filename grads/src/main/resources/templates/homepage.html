@@ -6,110 +6,119 @@
       lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Welcome!</title>
-<!--    <link rel="stylesheet" th:href="@{/css/style.css}">-->
+    <title>Overview</title>
 </head>
 <body>
 
-<div layout:fragment="content">
+<th:block layout:fragment="content">
 
-
-<!--        <div th:replace="~{fragments/navbar :: navbar}"></div>-->
-        <h1 class="h3 mb-4">Dashboard</h1>
-
-        <div class="row g-3 mb-4">
-            <div class="col-md-6 col-xl-3">
-                <div class="card stat-card bg-indigo">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="small">Universities tracked</div>
-                            <div class="fs-2 fw-semibold" th:text="${universityCount}">0</div>
-                        </div>
-                        <i class="bi bi-building stat-icon"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-3">
-                <div class="card stat-card bg-teal">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="small">Total applications</div>
-                            <div class="fs-2 fw-semibold" th:text="${applicationCount}">0</div>
-                        </div>
-                        <i class="bi bi-journal-text stat-icon"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-3">
-                <div class="card stat-card bg-sky">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="small">In progress</div>
-                            <div class="fs-2 fw-semibold" th:text="${inProgressCount}">0</div>
-                        </div>
-                        <i class="bi bi-hourglass-split stat-icon"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-3">
-                <div class="card stat-card bg-slate">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="small">Upcoming deadlines</div>
-                            <div class="fs-2 fw-semibold" th:text="${upcomingDeadlines}">0</div>
-                        </div>
-                        <i class="bi bi-calendar-event stat-icon"></i>
-                    </div>
-                </div>
+<!-- Welcome Label-->
+    <div class="page-head">
+        <div>
+            <h1>Welcome back [username here]!</h1>
+            <p class="sub" th:if="${nextApp != null}">
+                Next deadline: <strong th:text="${nextApp.university.name}"></strong>
+                <span th:text="${#strings.toLowerCase(nextApp.dueText)}"></span>
+                (<span th:text="${#temporals.format(nextApp.deadline, 'MMM d, yyyy')}"></span>).
+            </p>
+            <p class="sub" th:unless="${nextApp != null}">
+                No open deadlines. Add an application to start tracking one.
+            </p>
+        </div>
+<!--    Total applications - Submitted or Decided progress bar-->
+        <div class="season">
+            <div class="label-sm">Summer 2027 intake</div>
+            <div class="season-row"><b class="num" th:text="${sentCount} + ' of ' + ${totalCount}"></b><span>decided or submitted</span></div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                 th:attr="aria-valuenow=${percent}" aria-label="Applications submitted">
+                <i th:style="'width:' + ${percent} + '%'"></i>
             </div>
         </div>
-<!--        Bar chart of Applications by status-->
-        <div class="row g-3 mb-4">
-            <div class="col-lg-7">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-header bg-white fw-semibold">
-                        <i class="bi bi-bar-chart-fill me-2"></i>Applications by status
-                    </div>
-                    <div class="card-body">
-                        <div class="chart-box"><canvas id="statusChart"></canvas></div>
-                    </div>
-                </div>
-            </div>
-
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
-                <h2 class="h5">About</h2>
-                <p class="text-secondary mb-0">
-                    GRADS keeps your grad school applications organized: deadlines, documents,
-                    recommendation letters, and program requirements all in one place.
-                </p>
-            </div>
-        </div>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-        <script th:inline="javascript">
-            const statusLabels = /*[[${statusLabels}]]*/ [];
-            const statusData   = /*[[${statusData}]]*/ [];
-            const routeData    = /*[[${routeData}]]*/ [];
-
-            new Chart(document.getElementById('statusChart'), {
-                type: 'bar',
-                data: {
-                    labels: statusLabels,
-                    datasets: [{
-                        data: statusData,
-                        backgroundColor: ['#6c757d', '#4361ee', '#10b9e8', '#ffc107', '#198754', '#dc3545'],
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-                }
-            });
-        </script>
     </div>
-</div>
+
+
+<!-- Tool bar to filter applications based on route and status-->
+    <div class="toolbar">
+        <div class="filters">
+            <div class="seg-group">
+                <span class="label-sm">Route</span>
+                <div class="seg" role="group">
+                    <a th:href="@{/(route='all',status=${status})}" th:attr="aria-pressed=${route == 'all'}">All</a>
+                    <a th:href="@{/(route='direct',status=${status})}" th:attr="aria-pressed=${route == 'direct'}">Direct</a>
+                    <a th:href="@{/(route='uni_assist',status=${status})}" th:attr="aria-pressed=${route == 'uni_assist'}">uni-assist</a>
+                </div>
+            </div>
+            <div class="seg-group">
+                <span class="label-sm">Status</span>
+                <div class="seg" role="group">
+                    <a th:href="@{/(route=${route},status='all')}" th:attr="aria-pressed=${status == 'all'}">All</a>
+                    <a th:href="@{/(route=${route},status='in_progress')}" th:attr="aria-pressed=${status == 'in_progress'}">In progress</a>
+                    <a th:href="@{/(route=${route},status='submitted')}" th:attr="aria-pressed=${status == 'submitted'}">Submitted</a>
+                    <a th:href="@{/(route=${route},status='accepted')}" th:attr="aria-pressed=${status == 'accepted'}">Accepted</a>
+                    <a th:href="@{/(route=${route},status='rejected')}" th:attr="aria-pressed=${status == 'rejected'}">Rejected</a>
+                </div>
+            </div>
+        </div>
+        <div class="links">
+            <a class="btn" href="https://www.uni-assist.de" target="_blank" rel="noopener">uni-assist <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://www.daad.de" target="_blank" rel="noopener">DAAD <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+    </div>
+
+    <div class="row-end"><button class="link-btn" type="button" id="collapse-all">Collapse all</button></div>
+
+    <div class="grid">
+        <article class="card" th:each="a : ${apps}" th:attr="aria-label=${a.university.name}">
+            <div class="app-top">
+                <div>
+                    <div class="label-sm mono" th:text="${a.code}"></div>
+                    <h2 th:text="${a.university.name}"></h2>
+                    <p><span th:text="${a.university.programName}"></span> · <span th:text="${a.university.city}"></span></p>
+                </div>
+                <button class="icon-btn card-toggle" type="button" aria-expanded="true" aria-label="Collapse card">
+                    <svg class="i"><use href="#i-minus"/></svg>
+                </button>
+            </div>
+
+            <div class="badges">
+                <span class="pill" th:if="${a.status != null}" th:classappend="'t-' + ${a.status}" th:text="${a.status.label}"></span>
+                <span class="pill plain" th:if="${a.route != null}" th:text="${a.route.label}"></span>
+                <span class="pill" th:classappend="${a.dueTone}" th:text="${a.dueText}"></span>
+            </div>
+
+            <div class="app-body">
+                <div class="kv">
+                    <div><div class="label-sm">Requirements</div>
+                        <div class="v"><span th:text="${a.completedRequirementsCount}"></span> <small>/ <span th:text="${a.requirementsCount}"></span></small></div></div>
+                    <div><div class="label-sm">Deadline</div>
+                        <div class="v" th:text="${a.deadline != null} ? ${#temporals.format(a.deadline, 'MMM d, yyyy')} : '—'"></div></div>
+                    <div><div class="label-sm">Application fee</div>
+                        <div class="v" th:text="${a.fee == null} ? '—' : (${a.fee.signum() == 0} ? 'Free' : '€' + ${#numbers.formatDecimal(a.fee, 1, 'COMMA', 2, 'POINT')})"></div></div>
+                    <div><div class="label-sm">Recommenders</div>
+                        <div class="v"><span th:text="${a.receivedRecommenderCount}"></span> <small>/ <span th:text="${a.recommendersList.size()}"></span></small></div></div>
+                </div>
+                <div class="bar-wrap">
+                    <div class="label-sm">Progress (<span th:text="${a.requirementsPercent}"></span>%)</div>
+                    <div class="bar"><i th:style="'width:' + ${a.requirementsPercent} + '%'"></i></div>
+                    <div class="bar-ends"><span>START</span><span><span th:text="${a.requirementsCount}"></span> DONE</span></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="btn" th:href="@{/applications/{id}/edit(id=${a.id})}">Edit</a>
+                <a class="btn" th:href="@{/applications/{id}/details(id=${a.id})}">View details</a>
+            </div>
+        </article>
+
+        <div class="empty" th:if="${#lists.isEmpty(apps)}">
+            <div>No applications match these filters.</div>
+            <a class="btn" th:href="@{/}">Show all applications</a>
+        </div>
+    </div>
+
+
+
+
+</th:block>
 </body>
 </html>
