@@ -8,89 +8,141 @@ import com.capstoneProject.grads.entity.University;
 import com.capstoneProject.grads.repository.ApplicationRepository;
 import com.capstoneProject.grads.repository.UniversityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Controller
 @RequestMapping("/applications")
 public class ApplicationViewController {
+
+    private static final List<String> DEFAULT_REQUIREMENTS = List.of(
+            "Transcript", "Resume", "Personal Essay", "Recommendation Letters",
+            "Passport copy", "Bachelors Curriculum Catalog"
+    );
+
     @Autowired
     private ApplicationRepository applicationRepository;
 
     @Autowired
     private UniversityRepository universityRepository;
 
+    //viewing all applications can now be done by going to homepage
     @GetMapping("/view")
-    public String showApplications(Model model){
-        model.addAttribute("applications", applicationRepository.findAll());
-        model.addAttribute("universities", universityRepository.findAll());
-        model.addAttribute("statuses", ApplicationStatus.values());
+    public String goHome(){
+//        model.addAttribute("applications", applicationRepository.findAll());
+//        model.addAttribute("universities", universityRepository.findAll());
+//        model.addAttribute("statuses", ApplicationStatus.values());
+//        model.addAttribute("routes", RouteType.values());
+//        //ensures a past date cannot be selected by the user
+//        model.addAttribute("today", LocalDate.now());
+        return "redirect:/";
+    }
+
+    @GetMapping("/new")
+    public String showNewForm(Model model){
+        return form(new Application(), model);
+    }
+
+    private String form(Application app, Model model){
+        model.addAttribute("activePage", "overview");
+        model.addAttribute("app", app);
+        model.addAttribute("universities", universityRepository.findAll(Sort.by("name")));
+        model.addAttribute("statuses", ApplicationStatus.values() );
         model.addAttribute("routes", RouteType.values());
-        //ensures a past date cannot be selected by the user
-        model.addAttribute("today", LocalDate.now());
-        return "applications";
+        return "application-form";
+
     }
 
     @PostMapping("/add")
-    public String addNewApplication(@RequestParam Integer universityId,
-                                    @RequestParam ApplicationStatus status,
-                                    @RequestParam(required = false)LocalDate deadline,
+    public String addNewApplication(@RequestParam String universityId,
+                                    @RequestParam(required = false) String newName,
+                                    @RequestParam(required = false)String newCity,
+                                    @RequestParam(required = false) String newCountry,
+                                    @RequestParam(required = false) String newProgram,
+                                    @RequestParam(required = false) ApplicationStatus status,
+                                    @RequestParam(required = false) LocalDate openingDate,
+                                    @RequestParam(required = false) LocalDate deadline,
                                     @RequestParam(required = false) RouteType route,
-                                    @RequestParam(required = false) Double fee){
-        University university = universityRepository.findById(universityId).orElse(null);
-        if (university == null){
-            return "redirect:/applications/view";
+                                    @RequestParam(required = false) BigDecimal fee){
+
+        University university;
+        if ("new".equals(universityId)) {
+            if (newName == null || newName.isBlank()) {
+                return "redirect:/applications/new";
+            }
+            university = new University();
+            university.setCity(newCity);
+            university.setCountry(newCountry);
+            university.setProgramName(newProgram);
+            university = universityRepository.save(university);
+        } else{
+            university = universityRepository.findById(Integer.valueOf(universityId)).orElse(null);
+            if (university == null){
+                return "redirect:/applications/new";
+            }
         }
 
-        Application application = new Application();
-        application.setUniversity(university);
-        application.setStatus(status);
-        application.setDeadline(deadline);
-        application.setRoute(route);
-        if (fee != null){
-            application.setFee(BigDecimal.valueOf(fee));
+        Application app = new Application();
+        app.setUniversity(university);
+        autoApplyFields(app, status, openingDate, deadline, route, fee);
+
+        applicationRepository.save(app);
+        return "redirect:/";
+    }
+
+    private void autoApplyFields(Application app, ApplicationStatus status, LocalDate openingDate,
+                                 LocalDate deadline, RouteType route, BigDecimal fee){
+        if (status != null){
+            app.setStatus(status);
         }
-        applicationRepository.save(application);
-        return "redirect:/applications/view";
+        app.setOpeningDate(openingDate);
+        app.setDeadline(deadline);
+        app.setRoute(route);
+        app.setFee(fee);
     }
 
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Integer id, Model model){
         Application app = applicationRepository.findById(id).orElse(null);
         if (app == null){
-            return "redirect:/applications/view";
+            return "redirect:/";
         }
-        model.addAttribute("app", app);
-        model.addAttribute("statuses", ApplicationStatus.values());
-        model.addAttribute("routes", RouteType.values());
-        //ensures a past date cannot be selected by the user
-        model.addAttribute("today", LocalDate.now());
-        return "edit-application";
+//        model.addAttribute("app", app);
+//        model.addAttribute("statuses", ApplicationStatus.values());
+//        model.addAttribute("routes", RouteType.values());
+//        //ensures a past date cannot be selected by the user
+//        model.addAttribute("today", LocalDate.now());
+        return "application-form";
     }
 
     @PostMapping("/{id}/update")
     public String updateApplication(@PathVariable Integer id,
                                     @RequestParam(required = false)ApplicationStatus status,
+                                    @RequestParam(required = false)LocalDate openingDate,
                                     @RequestParam(required = false)LocalDate deadline,
                                     @RequestParam(required = false)RouteType route,
-                                    @RequestParam(required = false)Double fee){
+                                    @RequestParam(required = false)BigDecimal fee){
         Application app = applicationRepository.findById(id).orElse(null);
         if (app == null){
-            return "redirect:/applications/view";
+            return "redirect:/";
         }
-        //mapping the changed values to the setter method
-        app.setStatus(status);
-        app.setDeadline(deadline);
-        app.setRoute(route);
-        if (fee != null){
-            app.setFee(java.math.BigDecimal.valueOf(fee));
-        }
+        autoApplyFields(app, status, openingDate, deadline, route, fee);
         applicationRepository.save(app);
-        return "redirect:/applications/view";
+        //mapping the changed values to the setter method
+//        app.setStatus(status);
+//        app.setDeadline(deadline);
+//        app.setRoute(route);
+//        if (fee != null){
+//            app.setFee(java.math.BigDecimal.valueOf(fee));
+//        }
+
+        return "redirect:/";
     }
 
 
@@ -98,7 +150,7 @@ public class ApplicationViewController {
     @GetMapping("/{id}/delete")
     public String deleteApplication(@PathVariable Integer id){
         applicationRepository.deleteById(id);
-        return "redirect:/applications/view";
+        return "redirect:/";
     }
 
 }
