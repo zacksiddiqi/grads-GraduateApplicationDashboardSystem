@@ -6,14 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.net.Inet4Address;
-
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
 @Table(name = "Document")
-public class Documents {
+public class Document {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,7 +31,7 @@ public class Documents {
     @Column(name = "file_path", length = 200)
     private String file_path;
 
-    public Documents(Application application, String docType, String version, String file_path){
+    public Document(Application application, String docType, String version, String file_path){
         this.application = application;
         this.docType = docType;
         this.version = version;

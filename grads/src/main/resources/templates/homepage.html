@@ -52,8 +52,10 @@
                 <span class="label-sm">Status</span>
                 <div class="seg" role="group">
                     <a th:href="@{/(route=${route},status='all')}" th:attr="aria-pressed=${status == 'all'}">All</a>
+                    <a th:href="@{/(route=${route},status='not_started')}" th:attr="aria-pressed=${status == 'not_started'}">Not started</a>
                     <a th:href="@{/(route=${route},status='in_progress')}" th:attr="aria-pressed=${status == 'in_progress'}">In progress</a>
                     <a th:href="@{/(route=${route},status='submitted')}" th:attr="aria-pressed=${status == 'submitted'}">Submitted</a>
+                    <a th:href="@{/(route=${route},status='interview')}" th:attr="aria-pressed=${status == 'interview'}">Interview</a>
                     <a th:href="@{/(route=${route},status='accepted')}" th:attr="aria-pressed=${status == 'accepted'}">Accepted</a>
                     <a th:href="@{/(route=${route},status='rejected')}" th:attr="aria-pressed=${status == 'rejected'}">Rejected</a>
                 </div>
@@ -115,10 +117,32 @@
             <a class="btn" th:href="@{/}">Show all applications</a>
         </div>
     </div>
+</th:block>
 
-
-
+<th:block layout:fragment="scripts">
+    <script>
+        function setCard(card, closed) {
+            card.querySelector('.app-body').hidden = closed;
+            var btn = card.querySelector('.card-toggle');
+            btn.setAttribute('aria-expanded', String(!closed));
+            btn.querySelector('use').setAttribute('href', closed ? '#i-plus-c' : '#i-minus');
+        }
+        document.querySelectorAll('.card-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var card = btn.closest('.card');
+                setCard(card, !card.querySelector('.app-body').hidden);
+            });
+        });
+        var allBtn = document.getElementById('collapse-all');
+        var allClosed = false;
+        allBtn.addEventListener('click', function () {
+            allClosed = !allClosed;
+            document.querySelectorAll('.card').forEach(function (c) { setCard(c, allClosed); });
+            allBtn.textContent = allClosed ? 'Expand all' : 'Collapse all';
+        });
+    </script>
 
 </th:block>
+
 </body>
 </html>

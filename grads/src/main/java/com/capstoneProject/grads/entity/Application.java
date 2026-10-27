@@ -64,7 +64,7 @@ public class Application {
     @JsonIgnore
     @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id ASC")
-    private List<Documents> documentsList = new ArrayList<>();
+    private List<Document> documentsList = new ArrayList<>();
 
     //helper methods for the template files
     @JsonIgnore

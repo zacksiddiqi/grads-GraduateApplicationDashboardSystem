@@ -35,8 +35,8 @@ public class HomeViewController {
         List<Application> shown = all.stream()
                 .filter(a -> route.equals("all")
                         || (a.getRoute() != null && a.getRoute().name().equals(route)))
-                .filter(a -> route.equals("all")
-                        || (a.getRoute() != null && a.getRoute().name().equals(status)))
+                .filter(a -> status.equals("all")
+                        || (a.getRoute() != null && a.getStatus().name().equals(status)))
                 .toList();
 
         Application nextApp = applicationRepository
