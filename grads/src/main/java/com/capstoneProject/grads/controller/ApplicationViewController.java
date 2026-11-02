@@ -148,7 +148,7 @@ public class ApplicationViewController {
 
 
 
-    @GetMapping("/{id}/delete")
+    @PostMapping("/{id}/delete")
     public String deleteApplication(@PathVariable Integer id){
         applicationRepository.deleteById(id);
         return "redirect:/";
