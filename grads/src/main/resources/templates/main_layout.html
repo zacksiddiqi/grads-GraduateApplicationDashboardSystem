@@ -59,8 +59,8 @@
         </nav>
 
         <div class="side-sep"></div>
-        <a class="btn-add" th:href="@{/applications/new}" title="Add application">
-            <svg class="i"><use href="#i-plus"/></svg><span class="label">Add Application</span></a>
+        <button class="btn-add" type="button" data-action="add-app" title="Add application">
+            <svg class="i"><use href="#i-plus"/></svg><span class="label">Add Application</span></button>
 
         <div class="side-bottom">
             <button class="side-btn" id="collapse-btn" type="button" data-action="rail" title="Collapse sidebar">
@@ -80,6 +80,75 @@
         </div>
     </div>
 </div>
+
+<dialog id="app-dialog" aria-labelledby="dlg-title" th:data-base="@{/applications}">
+    <form id="app-form" method="post" th:action="@{/applications/add}">
+        <div class="dlg-head">
+            <h2 id="dlg-title">Add application</h2>
+            <button type="button" class="icon-btn" data-action="dlg-close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+        </div>
+
+        <div class="dlg-body">
+            <div class="field" id="uni-add">
+                <span>University</span>
+                <select name="universityId" id="universityId" required>
+                    <option value="" disabled selected>Select a university…</option>
+                    <option th:each="u : ${universities}" th:value="${u.id}"
+                            th:text="${u.name} + (${u.programName} != null ? ' · ' + ${u.programName} : '')"></option>
+                    <option value="new">+ Add a new university…</option>
+                </select>
+
+                <div class="newuni" id="newuni" hidden>
+                    <input type="text" name="newName" id="newName" placeholder="University name" maxlength="150" autocomplete="off">
+                    <div class="field-row">
+                        <input type="text" name="newCity" placeholder="City" maxlength="100" autocomplete="off">
+                        <input type="text" name="newCountry" placeholder="Country" maxlength="100" autocomplete="off">
+                    </div>
+                    <input type="text" name="newProgram" placeholder="Program (e.g. MSc Computer Science)" maxlength="100" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="field" id="uni-edit" hidden>
+                <span>University</span>
+                <div class="static" id="uni-static"></div>
+            </div>
+
+            <div class="field-row">
+                <label class="field"><span>Status</span>
+                    <select name="status" id="f-status">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
+                    </select>
+                </label>
+                <label class="field"><span>Route</span>
+                    <select name="route" id="f-route">
+                        <option value="">—</option>
+                        <option th:each="r : ${routes}" th:value="${r}" th:text="${r.label}"></option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="field-row">
+                <label class="field"><span>Opens</span>
+                    <input type="date" name="openingDate" id="openingDate"></label>
+                <label class="field"><span>Deadline</span>
+                    <input type="date" name="deadline" id="deadline"></label>
+            </div>
+
+            <label class="field"><span>Fee (EUR)</span>
+                <input type="number" name="fee" id="f-fee" min="0" step="0.01" placeholder="0"></label>
+        </div>
+
+        <div class="dlg-foot">
+            <button type="submit" class="btn btn-danger left" id="btn-delete" form="delete-form" hidden>Delete</button>
+            <button type="button" class="btn" data-action="dlg-close">Cancel</button>
+            <button type="submit" class="btn btn-solid">Save</button>
+        </div>
+    </form>
+        <form id="delete-form" method="post"
+              onsubmit="return confirm('Delete this application and its checklist?')"></form>
+
+</dialog>
+
 
 <div id="toast" role="status" aria-live="polite"></div>
 

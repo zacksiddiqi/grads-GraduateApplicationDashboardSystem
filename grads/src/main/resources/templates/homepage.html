@@ -107,7 +107,15 @@
             </div>
 
             <div class="actions">
-                <a class="btn" th:href="@{/applications/{id}/edit(id=${a.id})}">Edit</a>
+                <button class="btn" type="button" data-action="edit-app"
+                        th:data-id="${a.id}"
+                        th:data-university="${a.university.name}"
+                        th:data-program="${a.university.programName}"
+                        th:data-status="${a.status}"
+                        th:data-route="${a.route}"
+                        th:data-opening="${a.openingDate}"
+                        th:data-deadline="${a.deadline}"
+                        th:data-fee="${a.fee}">Edit</button>
                 <a class="btn" th:href="@{/applications/{id}/details(id=${a.id})}">View details</a>
             </div>
         </article>
