@@ -29,6 +29,7 @@
         <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
         <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2 .7 3.5 2.4 3.5 5.6"/></symbol>
     </defs>
 </svg>
 
@@ -46,6 +47,9 @@
             <a class="nav-item" th:href="@{/deadlines}" title="Deadlines"
                th:attr="aria-current=${activePage == 'deadlines'} ? 'page' : null">
                 <svg class="i"><use href="#i-calendar"/></svg><span class="label">Deadlines</span></a>
+            <a class="nav-item" th:href="@{/recommenders}" title="Recommenders"
+               th:attr="aria-current=${activePage == 'recommenders'} ? 'page' : null">
+                <svg class="i"><use href="#i-users"/></svg><span class="label">Recommenders</span></a>
             <a class="nav-item" th:href="@{/requirements}" title="Requirements"
                th:attr="aria-current=${activePage == 'requirements'} ? 'page' : null">
                 <svg class="i"><use href="#i-list"/></svg><span class="label">Requirements</span></a>

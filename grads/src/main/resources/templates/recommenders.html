@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{main_layout}">
+<head>
+    <title>Recommenders</title>
+</head>
+<body>
+<th:block layout:fragment="content">
+
+    <div class="page-head">
+        <div>
+            <h1>Recommenders</h1>
+            <p class="sub">Track who you've asked and which letters have arrived. Click a status to move it forward.</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <article class="card" th:each="a : ${apps}" th:id="'app-' + ${a.id}">
+            <div class="app-top">
+                <div>
+                    <div class="label-sm mono" th:text="${a.code}"></div>
+                    <h2 th:text="${a.university.name}"></h2>
+                    <p th:text="${a.university.programName}"></p>
+                </div>
+                <span class="pill plain">
+                    <span th:text="${a.receivedRecommenderCount}"></span> / <span th:text="${a.recommendersList.size()}"></span> received
+                </span>
+            </div>
+
+            <div class="rec-list">
+                <div class="rec-empty" th:if="${#lists.isEmpty(a.recommendersList)}">No recommenders yet.</div>
+
+                <div class="rec-row" th:each="r : ${a.recommendersList}">
+                    <div class="who">
+                        <b th:text="${r.name}"></b>
+                        <small th:if="${r.role != null}" th:text="${r.role}"></small>
+                        <small th:if="${r.email != null}" th:text="${r.email}"></small>
+                    </div>
+
+                    <form method="post" th:action="@{/recommenders/{id}/next(id=${r.id})}">
+                        <button class="pill" type="submit" title="Click to change status"
+                                th:classappend="'t-' + ${r.letterStatus}" th:text="${r.letterStatus.label}"></button>
+                    </form>
+
+                    <form method="post" th:action="@{/recommenders/{id}/delete(id=${r.id})}"
+                          onsubmit="return confirm('Remove this recommender?')">
+                        <button class="icon-btn" type="submit" aria-label="Remove recommender">
+                            <svg class="i"><use href="#i-x"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <form class="rec-add" method="post" th:action="@{/recommenders/add}">
+                <input type="hidden" name="applicationId" th:value="${a.id}">
+                <input type="text" name="name" placeholder="Recommender name" maxlength="150" required autocomplete="off">
+                <div class="field-row">
+                    <input type="text" name="role" placeholder="Role (e.g. Professor)" maxlength="100" autocomplete="off">
+                    <input type="text" name="email" placeholder="Email" maxlength="150" autocomplete="off">
+                </div>
+                <button class="btn" type="submit">Add recommender</button>
+            </form>
+        </article>
+
+        <div class="empty" th:if="${#lists.isEmpty(apps)}">
+            <div>Add an application first, then you can attach recommenders to it.</div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

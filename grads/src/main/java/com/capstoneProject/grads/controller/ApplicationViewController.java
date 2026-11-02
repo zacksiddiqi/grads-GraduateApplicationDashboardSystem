@@ -77,6 +77,7 @@ public class ApplicationViewController {
                 return "redirect:/applications/new";
             }
             university = new University();
+            university.setName(newName);
             university.setCity(newCity);
             university.setCountry(newCountry);
             university.setProgramName(newProgram);
@@ -113,12 +114,12 @@ public class ApplicationViewController {
         if (app == null){
             return "redirect:/";
         }
-//        model.addAttribute("app", app);
-//        model.addAttribute("statuses", ApplicationStatus.values());
-//        model.addAttribute("routes", RouteType.values());
-//        //ensures a past date cannot be selected by the user
-//        model.addAttribute("today", LocalDate.now());
-        return "application-form";
+        model.addAttribute("app", app);
+        model.addAttribute("statuses", ApplicationStatus.values());
+        model.addAttribute("routes", RouteType.values());
+        //ensures a past date cannot be selected by the user
+        model.addAttribute("today", LocalDate.now());
+        return "edit-application";
     }
 
     @PostMapping("/{id}/update")

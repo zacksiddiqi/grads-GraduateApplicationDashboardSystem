@@ -239,3 +239,17 @@ dialog::backdrop { background: rgba(3, 5, 4, .66); }
 a.btn { text-decoration: none; }
 .t-not_started { --tone: var(--fg-3); }
 .t-interview { --tone: var(--st-progress); }
+
+
+.rec-list { display: grid; gap: 8px; margin: 16px 0; }
+.rec-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.rec-row .who b { display: block; font-weight: 700; }
+.rec-row .who small { display: block; color: var(--fg-3); overflow: hidden; text-overflow: ellipsis; }
+.rec-row form { margin: 0; }
+.rec-empty { color: var(--fg-3); font-size: 13px; padding: 4px 0; }
+.rec-add { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.rec-add input { width: 100%; }
+button.pill { cursor: pointer; }
+.t-not_requested { --tone: var(--fg-3); }
+.t-requested { --tone: var(--st-progress); }
+.t-received { --tone: var(--st-accepted); }

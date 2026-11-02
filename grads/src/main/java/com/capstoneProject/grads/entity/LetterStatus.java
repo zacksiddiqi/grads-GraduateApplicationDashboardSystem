@@ -17,6 +17,7 @@ public enum LetterStatus {
 
     //not_requested -> requested -> received -> not_requested
     public LetterStatus next(){
-        return values()[ordinal() + 1 % values().length];
+        LetterStatus [] all = values();
+        return all[(ordinal() + 1) % all.length];
     }
 }

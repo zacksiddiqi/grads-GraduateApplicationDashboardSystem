@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{main_layout}">
+<head>
+    <title>Application</title>
+</head>
+<body>
+<th:block layout:fragment="content">
+
+    <div class="detail-bar">
+        <a class="icon-btn" th:href="@{/}" aria-label="Back to overview"><svg class="i"><use href="#i-back"/></svg></a>
+    </div>
+
+    <div class="form-panel">
+        <form id="app-form" method="post"
+              th:action="${app.id == null} ? @{/applications/add} : @{/applications/{id}/update(id=${app.id})}">
+
+            <div class="dlg-head">
+                <h1 th:text="${app.id == null} ? 'Add application' : 'Edit application'">Add application</h1>
+            </div>
+
+            <div class="dlg-body">
+
+                <!-- add mode: pick or create a university -->
+                <div class="field" th:if="${app.id == null}">
+                    <span>University</span>
+                    <select name="universityId" id="universityId" required>
+                        <option value="" disabled selected>Select a university…</option>
+                        <option th:each="u : ${universities}" th:value="${u.id}"
+                                th:text="${u.name} + (${u.programName} != null ? ' · ' + ${u.programName} : '')"></option>
+                        <option value="new">+ Add a new university…</option>
+                    </select>
+                    <div class="newuni" id="newuni" hidden>
+                        <input type="text" name="newName" id="newName" placeholder="University name" maxlength="150" autocomplete="off">
+                        <div class="field-row">
+                            <input type="text" name="newCity" placeholder="City" maxlength="100" autocomplete="off">
+                            <input type="text" name="newCountry" placeholder="Country" maxlength="100" autocomplete="off">
+                        </div>
+                        <input type="text" name="newProgram" placeholder="Program (e.g. MSc Computer Science)" maxlength="100" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- edit mode: university is read-only -->
+                <div class="field" th:if="${app.id != null}">
+                    <span>University</span>
+                    <div class="static">
+                        <span th:text="${app.university.name}"></span>
+                        <small th:if="${app.university.programName != null}" th:text="'· ' + ${app.university.programName}"></small>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <label class="field"><span>Status</span>
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"
+                                    th:selected="${s == app.status}"></option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Route</span>
+                        <select name="route">
+                            <option value="">—</option>
+                            <option th:each="r : ${routes}" th:value="${r}" th:text="${r.label}"
+                                    th:selected="${r == app.route}"></option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="field-row">
+                    <label class="field"><span>Opens</span>
+                        <input type="date" name="openingDate" id="openingDate" th:value="${app.openingDate}">
+                    </label>
+                    <label class="field"><span>Deadline</span>
+                        <input type="date" name="deadline" id="deadline" th:value="${app.deadline}">
+                    </label>
+                </div>
+
+                <label class="field"><span>Fee (EUR)</span>
+                    <input type="number" name="fee" min="0" step="0.01" placeholder="0" th:value="${app.fee}">
+                </label>
+            </div>
+
+            <div class="dlg-foot">
+                <button type="submit" class="btn btn-danger left" th:if="${app.id != null}" form="delete-form">Delete</button>
+                <a class="btn" th:href="@{/}">Cancel</a>
+                <button type="submit" class="btn btn-solid">Save</button>
+            </div>
+        </form>
+
+        <form id="delete-form" method="post" th:if="${app.id != null}"
+              th:action="@{/applications/{id}/delete(id=${app.id})}"
+              onsubmit="return confirm('Delete this application and its checklist?')"></form>
+    </div>
+
+</th:block>
+<th:block layout:fragment="scripts">
+    <script>
+        var uni = document.getElementById('universityId');
+        if (uni) {
+            uni.addEventListener('change', function () {
+                var isNew = uni.value === 'new';
+                document.getElementById('newuni').hidden = !isNew;
+                document.getElementById('newName').required = isNew;
+            });
+        }
+        var opens = document.getElementById('openingDate');
+        var due = document.getElementById('deadline');
+        function syncMin() { due.min = opens.value || ''; }
+        opens.addEventListener('change', syncMin);
+        syncMin();
+    </script>
+</th:block>
+</body>
+</html>
