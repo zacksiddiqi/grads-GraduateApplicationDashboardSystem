@@ -57,7 +57,7 @@
                     <button class="btn" type="submit">Add the default checklist</button>
                 </form>
             </div>
-            
+
             <ul class="list">
                 <li class="req-li" th:each="r : ${app.requirementsList}">
                     <form class="req-form" method="post"
@@ -74,7 +74,30 @@
                     </form>
                 </li>
             </ul>
+
+            <form class="req-add" method="post" th:action="@{/applications/{id}/requirements/add(id=${app.id})}">
+                <input type="text" name="name" placeholder="Add a requirement" maxlength="100" required autocomplete="off">
+                <button class="btn" type="submit">Add</button>
+            </form>
+            <p class="hint">Click requirement to mark it done as of today. Click once more to undo.</p>
         </section>
+
+        <section class="card">
+            <div class="panel-head">
+                <h3>Recommenders</h3>
+                <a class="btn" th:href="@{/recommenders#app-{id}(id=${app.id})}">Add a recommender</a>
+            </div>
+            <p class="empty-note" th:if="${#lists.isEmpty(app.recommendersList)}">No recommenders yet.</p>
+            <ul class="list">
+                <li th:each="r : ${app.recommendersList}">
+                    <div class="person">
+                        <span class="who"><b th:text="${r.name}"></b><span th:text="${r.role}"></span></span>
+                        <span class="pill" th:classappend="'t-' + ${r.letterStatus}" th:text="${r.letterStatus.label}"></span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
     </div>
 
 </th:block>

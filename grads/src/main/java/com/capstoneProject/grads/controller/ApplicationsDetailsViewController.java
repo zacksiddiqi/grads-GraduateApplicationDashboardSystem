@@ -49,7 +49,7 @@ public class ApplicationsDetailsViewController {
 
     @PostMapping("/requirements/{id}/toggle")
     public String toggle(@PathVariable Integer appId, @PathVariable Integer id){
-        Requirement req = requirementRepository.findById(appId).orElse(null);
+        Requirement req = requirementRepository.findById(id).orElse(null);
         if (req != null){
             req.setCompleted(!req.isCompleted());
             req.setCompletedOn(req.isCompleted() ? LocalDate.now() : null);
@@ -61,7 +61,7 @@ public class ApplicationsDetailsViewController {
     @PostMapping("/requirements/add")
     public String add(@PathVariable Integer appId, @RequestParam String name){
         Application app = applicationRepository.findById(appId).orElse(null);
-        if (app != null && name.isBlank()){
+        if (app != null && !name.isBlank()){
             requirementRepository.save(new Requirement(app, name.trim()));
         }
         return back(appId);
