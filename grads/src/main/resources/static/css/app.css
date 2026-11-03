@@ -253,3 +253,11 @@ button.pill { cursor: pointer; }
 .t-not_requested { --tone: var(--fg-3); }
 .t-requested { --tone: var(--st-progress); }
 .t-received { --tone: var(--st-accepted); }
+
+/*details page*/
+.req-li { display: flex; align-items: center; gap: 4px; }
+.req-li form { margin: 0; }
+.req-li .req-form { flex: 1; min-width: 0; }
+.req-add { display: flex; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.req-add input { flex: 1; min-width: 0; }
+.empty-note { color: var(--fg-3); font-size: 13px; padding: 4px 0 10px; }

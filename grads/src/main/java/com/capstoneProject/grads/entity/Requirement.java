@@ -33,7 +33,7 @@ public class Requirement {
     private boolean completed;
 
     @Column(name = "completed_on")
-    private LocalDateTime completedOn;
+    private LocalDate completedOn;
 
     public Requirement(Application application, String reqType){
         this.application = application;

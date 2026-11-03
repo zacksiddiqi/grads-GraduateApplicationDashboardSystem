@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{main_layout}">
+<head>
+    <title>Details</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+
+    <div class="detail-bar">
+        <a class="icon-btn" th:href="@{/}" aria-label="Back to overview"><svg class="i"><use href="#i-back"/></svg></a>
+        <span class="label-sm">Application</span>
+        <span class="mono" th:text="${app.code}"></span>
+        <span class="spacer"></span>
+        <button class="btn" type="button" data-action="edit-app"
+                th:data-id="${app.id}"
+                th:data-university="${app.university.name}"
+                th:data-program="${app.university.programName}"
+                th:data-status="${app.status}"
+                th:data-route="${app.route}"
+                th:data-opening="${app.openingDate}"
+                th:data-deadline="${app.deadline}"
+                th:data-fee="${app.fee}">Edit application</button>
+    </div>
+
+    <div class="detail-title">
+        <span class="pill" th:if="${app.status != null}" th:classappend="'t-' + ${app.status}" th:text="${app.status.label}"></span>
+        <span class="pill plain" th:if="${app.route != null}" th:text="${app.route.label}"></span>
+        <h2 th:text="${app.university.name}"></h2>
+        <span class="label-sm mono" th:text="${app.university.programName}"></span>
+    </div>
+
+    <div class="tiles">
+        <div class="tile"><div class="label-sm">Deadline</div>
+            <div class="v" th:text="${app.deadline != null} ? ${#temporals.format(app.deadline, 'MMM d, yyyy')} : '—'"></div></div>
+        <div class="tile"><div class="label-sm">Time left</div>
+            <div class="v" th:text="${app.daysLeft == null} ? '—' : (${app.daysLeft} &lt; 0 ? (${app.open} ? 'Overdue' : 'Closed') : ${app.daysLeft} + ' days')"></div>
+            <div class="s" th:text="${app.dueText}"></div></div>
+        <div class="tile"><div class="label-sm">Requirements</div>
+            <div class="v"><span th:text="${app.completedRequirementsCount}"></span> / <span th:text="${app.requirementsCount}"></span></div>
+            <div class="s"><span th:text="${app.requirementsPercent}"></span>% complete</div></div>
+        <div class="tile"><div class="label-sm">Application fee</div>
+            <div class="v" th:text="${app.fee == null} ? '—' : (${app.fee.signum() == 0} ? 'Free' : '€' + ${#numbers.formatDecimal(app.fee, 1, 'COMMA', 2, 'POINT')})"></div></div>
+        <div class="tile"><div class="label-sm">Route</div>
+            <div class="v" th:text="${app.route != null} ? ${app.route.label} : '—'"></div></div>
+    </div>
+
+    <div class="two">
+        <section class="card">
+            <div class="panel-head"><h3>Requirements checklist</h3></div>
+
+            <div th:if="${#lists.isEmpty(app.requirementsList)}">
+                <p class="empty-note">No requirements yet.</p>
+                <form method="post" th:action="@{/applications/{id}/requirements/defaults(id=${app.id})}">
+                    <button class="btn" type="submit">Add the default checklist</button>
+                </form>
+            </div>
+            
+            <ul class="list">
+                <li class="req-li" th:each="r : ${app.requirementsList}">
+                    <form class="req-form" method="post"
+                          th:action="@{/applications/{aid}/requirements/{id}/toggle(aid=${app.id},id=${r.id})}">
+                        <button class="check-row" type="submit" th:attr="aria-pressed=${r.completed}">
+                            <span class="box"><svg class="i"><use href="#i-check"/></svg></span>
+                            <span class="name" th:text="${r.reqType}"></span>
+                            <span class="date" th:text="${r.completedOn != null} ? ${#temporals.format(r.completedOn, 'MMM d')} : ''"></span>
+                        </button>
+                    </form>
+                    <form method="post" th:action="@{/applications/{aid}/requirements/{id}/delete(aid=${app.id},id=${r.id})}"
+                          onsubmit="return confirm('Remove this requirement?')">
+                        <button class="icon-btn" type="submit" aria-label="Remove requirement"><svg class="i"><use href="#i-x"/></svg></button>
+                    </form>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+</th:block>
+</body>
+</html>
