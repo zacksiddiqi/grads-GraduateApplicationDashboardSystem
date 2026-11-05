@@ -65,8 +65,8 @@ public class ApplicationViewController {
                                     @RequestParam(required = false)String newCity,
                                     @RequestParam(required = false) String newCountry,
                                     @RequestParam(required = false) String newProgram,
+                                    @RequestParam(required = false) BigDecimal newTuition,
                                     @RequestParam(required = false) ApplicationStatus status,
-                                    @RequestParam(required = false) LocalDate openingDate,
                                     @RequestParam(required = false) LocalDate deadline,
                                     @RequestParam(required = false) RouteType route,
                                     @RequestParam(required = false) BigDecimal fee){
@@ -81,28 +81,29 @@ public class ApplicationViewController {
             university.setCity(newCity);
             university.setCountry(newCountry);
             university.setProgramName(newProgram);
+            university.setTuition(newTuition);
             university = universityRepository.save(university);
         } else{
             university = universityRepository.findById(Integer.valueOf(universityId)).orElse(null);
             if (university == null){
-                return "redirect:/applications/new";
+                return "redirect:/";
             }
         }
 
         Application app = new Application();
         app.setUniversity(university);
-        autoApplyFields(app, status, openingDate, deadline, route, fee);
+        autoApplyFields(app, status, deadline, route, fee);
 
         applicationRepository.save(app);
         return "redirect:/";
     }
 
-    private void autoApplyFields(Application app, ApplicationStatus status, LocalDate openingDate,
+    private void autoApplyFields(Application app, ApplicationStatus status,
                                  LocalDate deadline, RouteType route, BigDecimal fee){
         if (status != null){
             app.setStatus(status);
         }
-        app.setOpeningDate(openingDate);
+
         app.setDeadline(deadline);
         app.setRoute(route);
         app.setFee(fee);
@@ -125,7 +126,6 @@ public class ApplicationViewController {
     @PostMapping("/{id}/update")
     public String updateApplication(@PathVariable Integer id,
                                     @RequestParam(required = false)ApplicationStatus status,
-                                    @RequestParam(required = false)LocalDate openingDate,
                                     @RequestParam(required = false)LocalDate deadline,
                                     @RequestParam(required = false)RouteType route,
                                     @RequestParam(required = false)BigDecimal fee){
@@ -133,7 +133,7 @@ public class ApplicationViewController {
         if (app == null){
             return "redirect:/";
         }
-        autoApplyFields(app, status, openingDate, deadline, route, fee);
+        autoApplyFields(app, status, deadline, route, fee);
         applicationRepository.save(app);
         //mapping the changed values to the setter method
 //        app.setStatus(status);
@@ -150,7 +150,17 @@ public class ApplicationViewController {
 
     @PostMapping("/{id}/delete")
     public String deleteApplication(@PathVariable Integer id){
-        applicationRepository.deleteById(id);
+        Application app = applicationRepository.findById(id).orElse(null);
+        if(app != null) {
+            University uni = app.getUniversity();
+            applicationRepository.delete(app);
+            applicationRepository.flush();
+
+            //delete the university if there are no applications left
+            if (uni != null && applicationRepository.countByUniversityId(uni.getId()) == 0) {
+                universityRepository.delete(uni);
+            }
+        }
         return "redirect:/";
     }
 

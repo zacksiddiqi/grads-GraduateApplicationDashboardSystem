@@ -15,6 +15,8 @@ public interface ApplicationRepository extends JpaRepository<Application, Intege
 
     long countByRoute(RouteType route);
 
+    long countByUniversityId(Integer universityId);
+
     // open applications by nearest deadline(Deadlines page, and the "next deadline" line)
     List<Application> findByStatusInOrderByDeadlineAsc(List<ApplicationStatus> statuses);
     // everything else (submitted, interview, accepted, rejected), latest first

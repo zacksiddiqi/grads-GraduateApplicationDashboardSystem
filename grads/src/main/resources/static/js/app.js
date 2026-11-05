@@ -50,10 +50,8 @@ function openAppDialog(btn){
 
     document.getElementById('f-status').value = d.status || 'not_started';
     document.getElementById('f-route').value = d.route || '';
-    document.getElementById('openingDate').value = d.opening || '';
     document.getElementById('deadline').value = d.deadline || '';
     document.getElementById('f-fee').value = d.fee || '';
-    document.getElementById('deadline').min = d.opening || '';
 
     var del = document.getElementById('btn-delete');
     del.hidden = !editing;
@@ -80,6 +78,3 @@ document.getElementById('universityId').addEventListener('change', function (){
    document.getElementById('newName').required = isNew;
 });
 
-document.getElementById('openingDate').addEventListener('change', function(){
-    document.getElementById('deadline').min = this.value || '';
-});

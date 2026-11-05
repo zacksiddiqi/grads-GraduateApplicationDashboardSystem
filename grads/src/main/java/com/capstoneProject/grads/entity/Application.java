@@ -39,9 +39,6 @@ public class Application {
     @Column(name = "submitted_date")
     private LocalDate submittedDate;
 
-    @Column(name = "opening_date")
-    private LocalDate openingDate;
-
     @Enumerated(EnumType.STRING)
     private RouteType route;
 
