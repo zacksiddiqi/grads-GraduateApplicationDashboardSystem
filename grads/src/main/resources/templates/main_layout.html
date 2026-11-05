@@ -44,15 +44,19 @@
             <a class="nav-item" th:href="@{/}" title="Overview"
                th:attr="aria-current=${activePage == 'overview'} ? 'page' : null">
                 <svg class="i"><use href="#i-grid"/></svg><span class="label">Dashboard</span></a>
+
             <a class="nav-item" th:href="@{/deadlines}" title="Deadlines"
                th:attr="aria-current=${activePage == 'deadlines'} ? 'page' : null">
                 <svg class="i"><use href="#i-calendar"/></svg><span class="label">Deadlines</span></a>
+
             <a class="nav-item" th:href="@{/recommenders}" title="Recommenders"
                th:attr="aria-current=${activePage == 'recommenders'} ? 'page' : null">
                 <svg class="i"><use href="#i-users"/></svg><span class="label">Recommenders</span></a>
+
             <a class="nav-item" th:href="@{/requirements}" title="Requirements"
                th:attr="aria-current=${activePage == 'requirements'} ? 'page' : null">
                 <svg class="i"><use href="#i-list"/></svg><span class="label">Requirements</span></a>
+
             <a class="nav-item" th:href="@{/documents}" title="Documents"
                th:attr="aria-current=${activePage == 'documents'} ? 'page' : null">
                 <svg class="i"><use href="#i-file"/></svg><span class="label">Documents</span></a>

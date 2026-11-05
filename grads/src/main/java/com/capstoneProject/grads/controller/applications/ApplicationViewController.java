@@ -1,4 +1,4 @@
-package com.capstoneProject.grads.controller;
+package com.capstoneProject.grads.controller.applications;
 
 
 import com.capstoneProject.grads.entity.Application;

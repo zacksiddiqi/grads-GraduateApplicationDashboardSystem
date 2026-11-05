@@ -1,4 +1,4 @@
-package com.capstoneProject.grads.controller;
+package com.capstoneProject.grads.controller.REST;
 
 import com.capstoneProject.grads.entity.University;
 import com.capstoneProject.grads.repository.UniversityRepository;
@@ -28,6 +28,7 @@ public class UniversityController {
         return universityRepository.findById(id).orElse(null);
     }
 
+    //Creates a new University in MariaDB returns
     @PostMapping
     public University creatUni (@RequestBody University university){
         return universityRepository.save(university);

@@ -1,4 +1,4 @@
-package com.capstoneProject.grads.controller;
+package com.capstoneProject.grads.controller.REST;
 
 import com.capstoneProject.grads.dto.ApplicationRequest;
 import com.capstoneProject.grads.entity.Application;

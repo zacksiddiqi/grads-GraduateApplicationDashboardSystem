@@ -1,4 +1,4 @@
-package com.capstoneProject.grads.controller;
+package com.capstoneProject.grads.controller.recommenders;
 
 import com.capstoneProject.grads.entity.Application;
 import com.capstoneProject.grads.entity.Recommender;

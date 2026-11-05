@@ -1,9 +1,8 @@
-package com.capstoneProject.grads.controller;
+package com.capstoneProject.grads.controller.applications;
 
 
 import com.capstoneProject.grads.entity.Application;
 import com.capstoneProject.grads.entity.Requirement;
-import com.capstoneProject.grads.entity.RouteType;
 import com.capstoneProject.grads.repository.ApplicationRepository;
 import com.capstoneProject.grads.repository.RequirementRepository;
 import org.springframework.beans.factory.annotation.Autowired;
