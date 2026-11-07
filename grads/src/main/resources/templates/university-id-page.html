@@ -8,12 +8,25 @@
 
 <head>
     <title>University</title>
-
 </head>
 <body>
 
 
-<div layout:fragment="content">
+<th:block layout:fragment="content">
+
+    <div class="detail-bar">
+        <a class="icon-btn" th:href="@{/universities/view}" aria-label="Back to Universities">
+            <svg class="i"><use href="#i-back"/></svg>
+        </a>
+        <span class="label-sm">University</span>
+        <strong th:text="${university.name}">Name</strong>
+        <span class="spacer"></span>
+        <a th:if="${university.programUrl != null and !university.programUrl.isBlank()}"
+            class="btn" th:href="${university.programUrl}" target="_blank" rel="noopener noreferrer">
+            Program page <svg class="i"><use href="i-ext"/> </svg>
+        </a>
+    </div>
+
         <a th:href="@{/universities/view}">&larr; Back to Universities</a>
         <h1 class="h3 my-3" th:text="${university.name}"></h1>
 
@@ -38,6 +51,6 @@
         <a th:href="@{/universities/{id}/edit(id=${university.id})}" class="btn btn-primary">Edit</a>
 
 
-</div>
+</th:block>
 </body>
 </html>

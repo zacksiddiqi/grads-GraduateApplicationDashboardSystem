@@ -147,7 +147,7 @@ select:hover, input:hover { border-color: #46504c; }
 .panel-head h3 { font-size: 15px; font-weight: 700; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }
-.legend i { width: 18px; height: 0; border-top: 2px solid var(--k); }
+.legend i { width: 18px; height: 0; border-top: 2px solid; }
 .legend i.dash { border-top-style: dashed; }
 .chart-box { position: relative; height: 280px; }
 .table-wrap { overflow-x: auto; }
