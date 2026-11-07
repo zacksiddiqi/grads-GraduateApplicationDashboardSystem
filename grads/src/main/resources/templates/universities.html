@@ -8,68 +8,100 @@
     <title>Universities</title>
 </head>
 <body>
+<th:block layout:fragment="content">
 
 
 
-<div layout:fragment="content">
-    <h1 class="h3 mb-4">Universities</h1>
+    <div class="page-head">
+        <div>
+            <h1>Universities</h1>
+            <p class="sub">
+                <span th:text="${#lists.size(universities)}">0</span> universities.
+            </p>
+        </div>
+    </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+    <div class="card">
+        <div class="table-wrap">
+            <table class="uni-table">
+                <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Country</th>
-                    <th>City</th>
-                    <th>State</th>
+                    <th>University</th>
                     <th>Program</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Tuition(€)</th>
+                    <th># of Applications</th>
                     <th>Link</th>
-                    <th>Tuition (€)</th>
                     <th></th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="uni : ${universities}">
-                    <td th:text="${uni.name}"></td>
-                    <td th:text="${uni.country}"></td>
-                    <td th:text="${uni.city}"></td>
-                    <td th:text="${uni.state}"></td>
-                    <td th:text="${uni.programName}"></td>
+                <tr th:each="uni : ${universities}" th:with="n=${countApps[uni.id] ?: 01}">
                     <td>
-                        <a th:if="${uni.programUrl != null and !uni.programUrl.isEmpty()}"
-                           th:href="${uni.programUrl}"
-                           target="_blank" rel="noopener noreferrer"
-                           class="btn btn-sm btn-outline-primary">Visit</a>
-                        <span th:unless="${uni.programUrl != null and !uni.programUrl.isEmpty()}">-</span>
+                        <a class="cell-link" th:href="@{/universities/{id}/view(id=${uni.id})}" th:text="${uni.name}">Name</a>
                     </td>
-                    <td>€<span th:text="${uni.tuition}"></span></td>
-                    <td class="text-end">
-                        <div class="d-flex flex-column gap-2">
-                            <a th:href="@{/universities/{id}/edit(id=${uni.id})}" class="btn btn-sm btn-outline-warning">Edit</a>
-                            <a th:href="@{/universities/{id}/delete(id=${uni.id})}" class="btn btn-sm btn-outline-danger">Delete</a>
-                        </div>
+                    <td th:text="${uni.programName != null ? uni.programName : '—'}"></td>
+                    <td th:text="${uni.city != null ? uni.city : '—'}"></td>
+                    <td th:text="${uni.country != null ? uni.country : '—'}"></td>
+                    <td class="num">
+                        <span th:if="${uni.tuition == null}">—</span>
+                        <span th:if="${uni.tuition != null and uni.tuition.signum() == 0}">Free Tuition</span>
+                        <span th:if="${uni.tuition != null and uni.tuition.signum() != 0}"
+                            th:text="'€' + ${#numbers.formatDecimal(uni.tuition, 1, 'COMMA', 0, 'POINT')}"></span>
+                    </td>
+                    <td class="num">
+                        <span class="pill" th:classappend="${n > 0} ? 't-ok' : 'plain'" th:text="${n}">0</span>
+                    </td>
+
+                    <td>
+                        <a th:if="${uni.programUrl != null and !uni.programUrl.isBlank()}"
+                           class="visit" th:href="${uni.programUrl}" target="_blank" rel="noopener noreferrer">Visit</a>
+                        <span th:unless="${uni.programUrl != null and !uni.programUrl.isBlank()}">—</span>
+                    </td>
+
+                    <td style="text-align:right">
+                        <a class="btn" th:href="@{/universities/{id}/view(id=${uni.id})}">View/Edit</a>
+                    </td>
+                <tr th:if="${#lists.isEmpty(universities)}">
+                    <td colspan="8" style="text-align:center;padding:36px 12px;color:var(--fg-2)">
+                        No universities yet. Add one below
                     </td>
                 </tr>
                 </tbody>
-                <tfoot class="table-light">
-                <tr>
-                    <form th:action="@{/universities/add}" method="post">
-                        <td><input type="text" name="name" placeholder="University" class="form-control form-control-sm" required></td>
-                        <td><input type="text" name="country" placeholder="Country" class="form-control form-control-sm"></td>
-                        <td><input type="text" name="city" placeholder="City" class="form-control form-control-sm"></td>
-                        <td><input type="text" name="state" placeholder="State" class="form-control form-control-sm"></td>
-                        <td><input type="text" name="programName" placeholder="Program name" class="form-control form-control-sm"></td>
-                        <td><input type="text" name="programUrl" placeholder="URL" class="form-control form-control-sm"></td>
-                        <td><input type="number" step="0.01" name="tuition" placeholder="Tuition" class="form-control form-control-sm"></td>
-                        <td class="text-end"><button type="submit" class="btn btn-sm btn-primary">Add</button></td>
-                    </form>
-                </tr>
-                </tfoot>
             </table>
         </div>
     </div>
-</div>
 
+    <details class="card" style="margin-top:14px">
+        <summary class="btn btn-solid">Add university</summary>
+        <form th:action="@{/universities/add}" method="post" class="form-grid" style="margin-top:16px">
+            <label class="field"><span>University name</span>
+                <input type="text" name="name" maxlength="150" required autocomplete="off">
+            </label>
+            <label class="field"><span>Program</span>
+                <input type="text" name="programName" maxlength="100" placeholder="MSc Computer Science" autocomplete="off">
+            </label>
+            <div class="field-row">
+                <label class="field"><span>City</span>
+                    <input type="text" name="city" maxlength="100" autocomplete="off">
+                </label>
+                <label class="field"><span>Country</span>
+                    <input type="text" name="country" maxlength="100" autocomplete="off">
+                </label>
+            </div>
+            <label class="field"><span>Program link</span>
+                <input type="text" name="programUrl" placeholder="https://..." autocomplete="off">
+            </label>
+            <label class="field"><span>Tuition per semester (EUR)</span>
+                <input type="number" name="tuition" min="0" step="0.01" placeholder="0 if free">
+            </label>
+            <div class="form-foot">
+                <button type="submit" class="btn btn-solid">Save university</button>
+            </div>
+        </form>
+    </details>
+
+</th:block>
 </body>
 </html>
