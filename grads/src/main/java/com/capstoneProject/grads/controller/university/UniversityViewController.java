@@ -96,6 +96,7 @@ public class UniversityViewController {
     private void applyFields(University uni, String name, String country, String city, String programName, String programUrl, Double tuition){
         uni.setName(name.trim());
         uni.setCountry(cleanIfNull(country));
+        uni.setCity(cleanIfNull(city));
         uni.setProgramName(cleanIfNull(programName));
         uni.setProgramUrl(cleanIfNull(programUrl));
         uni.setTuition(tuition == null ? null : java.math.BigDecimal.valueOf(tuition));
