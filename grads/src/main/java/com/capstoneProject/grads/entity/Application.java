@@ -45,8 +45,6 @@ public class Application {
     @Column(precision = 5, scale = 2)
     private BigDecimal fee;
 
-    @Column(columnDefinition = "text")
-    private String notes;
 
     @JsonIgnore
     @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)

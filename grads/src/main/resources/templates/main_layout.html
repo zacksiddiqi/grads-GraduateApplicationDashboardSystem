@@ -46,6 +46,10 @@
                th:attr="aria-current=${activePage == 'overview'} ? 'page' : null">
                 <svg class="i"><use href="#i-grid"/></svg><span class="label">Dashboard</span></a>
 
+            <a class="nav-item" th:href="@{/}" title="Universities"
+               th:attr="aria-current=${activePage == 'universities'} ? 'page' : null">
+                <svg class="i"><use href="#i-buidling"/></svg><span class="label">Universities</span></a>
+
             <a class="nav-item" th:href="@{/deadlines}" title="Deadlines"
                th:attr="aria-current=${activePage == 'deadlines'} ? 'page' : null">
                 <svg class="i"><use href="#i-calendar"/></svg><span class="label">Deadlines</span></a>
@@ -110,7 +114,7 @@
                         <input type="text" name="newCountry" placeholder="Country" maxlength="100" autocomplete="off">
                     </div>
                     <input type="text" name="newProgram" placeholder="Program (e.g. MSc Computer Science)" maxlength="100" autocomplete="off">
-                    <input type="text" name="newTuition" placeholder="Tuition per semester in €" min="0" step="0.01" autocomplete="off">
+                    <input type="number" name="newTuition" placeholder="Tuition per semester in €" min="0" step="0.01" autocomplete="off">
                 </div>
             </div>
 

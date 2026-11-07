@@ -42,6 +42,13 @@
             <div class="s"><span th:text="${app.requirementsPercent}"></span>% complete</div></div>
         <div class="tile"><div class="label-sm">Application fee</div>
             <div class="v" th:text="${app.fee == null} ? '—' : (${app.fee.signum() == 0} ? 'Free' : '€' + ${#numbers.formatDecimal(app.fee, 1, 'COMMA', 2, 'POINT')})"></div></div>
+        <div class="tile"><div class="label-sm">Tuition</div>
+            <div class="v" th:if="${app.university.tuition != null}"
+                               th:text="${app.university.tuition.signum() == 0}
+                                        ? 'Free Tuition'
+                                        : '€' + ${#numbers.formatDecimal(app.university.tuition, 1, 'COMMA', 0, 'POINT')} + ' / sem'"></div>
+            <div class="v" th:if="${app.university.tuition == null}">N/A</div>
+        </div>
         <div class="tile"><div class="label-sm">Route</div>
             <div class="v" th:text="${app.route != null} ? ${app.route.label} : '—'"></div></div>
     </div>
