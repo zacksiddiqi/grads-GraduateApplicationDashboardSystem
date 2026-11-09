@@ -43,6 +43,7 @@ public class ApplicationsDetailsViewController {
         model.addAttribute("app", app);
         model.addAttribute("remaining", remaining);
         model.addAttribute("perWeek", perWeek);
+        model.addAttribute("allApps", applicationRepository.findAll());
         return "application-details";
     }
 

@@ -12,8 +12,22 @@
     <div class="detail-bar">
         <a class="icon-btn" th:href="@{/}" aria-label="Back to overview"><svg class="i"><use href="#i-back"/></svg></a>
         <span class="label-sm">Application</span>
+
+        <select aria aria-label="Choose Application" onchange="window.location.href = this.value">
+            <option th:each="a : ${allApps}"
+                    th:value="@{/applications/{id}/details(id=${a.id})}"
+                    th:selected="${a.id == app.id}"
+                    th:text="${a.code} + ' · ' + ${a.university.name}"></option>
+
+        </select>
+
         <span class="mono" th:text="${app.code}"></span>
         <span class="spacer"></span>
+
+        <a class="btn" th:href="@{/universities/{id}/view(id=${app.id})}">
+            <svg class="i"><use href="#i-building"/></svg>View University
+        </a>
+
         <button class="btn" type="button" data-action="edit-app"
                 th:data-id="${app.id}"
                 th:data-university="${app.university.name}"
