@@ -67,6 +67,22 @@
             <div class="v" th:text="${app.route != null} ? ${app.route.label} : '—'"></div></div>
     </div>
 
+    <section class="card progress-panel" aria-label="Requirements Progress">
+        <div class="bar-ends">
+            <span>START</span>
+            <span><span th:text="${app.requirementsCount}">0</span>TOTAL</span>
+        </div>
+        <div class="bar" role="progressbar">
+            <i th:style="'width:' + ${app.requirementsCount > 0 ? app.completedRequirementsCount * 100 / app.requirementsCount : 0} + '%'"></i>
+        </div>
+        <div class="stat-row">
+            <div><b th:text="${app.completedRequirementsCount}">0</b><span class="label-sm">Done</span></div>
+            <div><b th:text="${remaining}">0</b><span class="label-sm"></span>Remaining</div>
+            <div><b th:text="${perWeek}">—</b><span class="label-sm"></span>Per Week</div>
+        </div>
+
+    </section>
+
     <div class="two">
         <section class="card">
             <div class="panel-head"><h3>Requirements checklist</h3></div>
