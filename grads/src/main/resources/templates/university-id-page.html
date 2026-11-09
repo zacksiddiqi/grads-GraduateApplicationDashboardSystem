@@ -4,8 +4,6 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{main_layout}"
       lang="en">
-
-
 <head>
     <title>University</title>
 </head>
@@ -27,29 +25,92 @@
         </a>
     </div>
 
-        <a th:href="@{/universities/view}">&larr; Back to Universities</a>
-        <h1 class="h3 my-3" th:text="${university.name}"></h1>
-
-        <div class="card border-0 shadow-sm mb-3" style="max-width: 560px;">
-            <div class="card-body">
-                <p><strong>Country: </strong> <span th:text="${university.country}"></span></p>
-                <p><strong>City: </strong> <span th:text="${university.city}"></span></p>
-                <p><strong>State: </strong> <span th:text="${university.state}"></span></p>
-                <p><strong>Program: </strong> <span th:text="${university.programName}"></span></p>
-                <p><strong>Tuition: </strong> <span th:text="${university.tuition}"></span></p>
-                <p>
-                    <strong>Program Link:</strong>
-                    <a th:if="${university.programUrl != null and !university.programUrl.isEmpty()}"
-                       th:href="${university.programUrl}"
-                       target="blank"
-                       rel="noopener noreferrer"
-                        th:text="${university.programUrl}"></a>
-                    <span th:unless="${university.programUrl != null and !university.programUrl.isEmpty()}">-</span>
-                </p>
+    <div class="tiles">
+        <div class="tile">
+            <div class="label-sm">Applications</div>
+            <div class="v" th:text="${countApps}">0</div>
+            <div class="s" th:text="${countApps > 0} ? 'use this university' : 'none yet'">none yet</div>
+        </div>
+        <div class="tile">
+            <div class="label-sm">Tuition / semester</div>
+            <div class="v">
+                <span th:if="${university.tuition == null}">—</span>
+                <span th:if="${university.tuition != null and university.tuition.signum() == 0}">No tuition</span>
+                <span th:if="${university.tuition != null and university.tuition.signum() != 0}"
+                      th:text="'€' + ${#numbers.formatDecimal(university.tuition, 1, 'COMMA', 0, 'POINT')}"></span>
             </div>
         </div>
-        <a th:href="@{/universities/{id}/edit(id=${university.id})}" class="btn btn-primary">Edit</a>
+        <div class="tile">
+            <div class="label-sm">Program</div>
+            <div class="v txt" th:text="${university.programName != null ? university.programName : '—'}">Program</div>
+        </div>
+        <div class="tile">
+            <div class="label-sm">Location</div>
+            <div class="v txt">
+                <span th:if="${university.city != null}" th:text="${university.city}"></span>
+                <span th:if="${university.city != null and university.country != null}">, </span>
+                <span th:if="${university.country != null}" th:text="${university.country}"></span>
+                <span th:if="${university.city == null and university.country == null}">—</span>
+            </div>
+        </div>
+    </div>
 
+    <div class="two">
+        <section class="card">
+            <div class="panel-head"><h3>University Details</h3></div>
+            <form th:action="@{/universities/{id}/update(id=${university.id})}" method="post" class="form-grid">
+                <label class="field"><span>University name</span>
+                    <input type="text" name="name" th:value="${university.name}" maxlength="150" required autocomplete="off">
+                </label>
+                <label class="field"><span>Program</span>
+                    <input type="text" name="programName" th:value="${university.programName}" maxlength="100" autocomplete="off">
+                </label>
+                <div class="field-row">
+                    <label class="field"><span>City</span>
+                        <input type="text" name="city" th:value="${university.city}" maxlength="100" autocomplete="off">
+                    </label>
+                    <label class="field"><span>Country</span>
+                        <input type="text" name="country" th:value="${university.country}" maxlength="100"  autocomplete="off">
+                    </label>
+                </div>
+                <label class="field"><span>Program link</span>
+                    <input type="text" name="programUrl" th:value="${university.programUrl}" placeholder="https://..." autocomplete="off">
+                </label>
+                <label class="field"><span>Tuition per semester (EUR)</span>
+                    <input type="number" name="tuition" th:value="${university.tuition}" min="0" step="0.01" placeholder="0 if free">
+                </label>
+                <div class="form-foot">
+                    <button type="submit" form="delete-form" class="btn btn-danger left"
+                        th:disabled="${countApps > 0}"
+                        onclick="return confirm('Are you sure you want to delete this university?')">Delete</button>
+                    <button type="submit" class="btn btn-solid">Save changes</button>
+                </div>
+                <p class="hint" th:if="${countApps > 0}">
+                    Delete is disabled while an application uses this university. Remove the last application first.
+                </p>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="panel-head"><h3>Applications</h3></div>
+            <ul class="list" th:if="${!#lists.isEmpty(applications)}">
+                <li th:each="a : ${applications}">
+                    <a class="person" th:href="@{/applications/{id}/details(id=${a.id})}">
+                        <span class="who">
+                            <b th:text="${a.code}">APP-0001</b>
+                            <span th:text="${a.deadline != null} ? 'Deadline' + ${#temporals.format(a.deadline, 'MMM d, yyyy')} : 'No deadline'">Deadline</span>
+                        </span>
+                        <span class="pill" th:classappend="'t-' + ${a.status}"
+                              th:text="${#strings.replace(a.status.toString(), '_', ' ')}">status</span>
+                    </a>
+                </li>
+            </ul>
+            <p class="hint" th:if="${#lists.isEmpty(applications)}">No applications use this university yet.</p>
+        </section>
+
+    </div>
+
+    <form id="delete-form" th:action="@{/universities/{id}/delete(id=${university.id})}" method="post"></form>
 
 </th:block>
 </body>

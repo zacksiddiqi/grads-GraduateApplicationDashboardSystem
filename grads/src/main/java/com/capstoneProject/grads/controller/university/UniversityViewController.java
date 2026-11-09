@@ -40,7 +40,8 @@ public class UniversityViewController {
             return "redirect:/universities/view";
         }
         model.addAttribute("university",university);
-        model.addAttribute("appCount", applicationRepository.countByUniversityId(id));
+        model.addAttribute("countApps", applicationRepository.countByUniversityId(id));
+        model.addAttribute("applications", applicationRepository.findByUniversityId(id));
         model.addAttribute("activePage", "universities");
         return "university-id-page";
     }
