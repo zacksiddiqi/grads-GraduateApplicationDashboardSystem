@@ -11,11 +11,57 @@
     <div class="page-head">
         <div>
             <h1>Requirements</h1>
-            <p class="sub">Welcome to the requirements page</p>
+            <p class="sub">Every requirement across all applications. Click a box to mark it done today.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="matrix">
+                <thead>
+                <tr>
+                    <th>Requirement</th>
+                    <th th:each="a : ${apps}">
+                        <a class="link-btn mono" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase"
+                           th:href="@{/applications/{id}/details(id=${a.id})}"
+                           th:text="${a.university.name}">Uni</a>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${rows}">
+                    <td th:text="${row.name()}">Requirement</td>
+                    <td th:each="cell : ${row.cells()}">
+                        <span th:if="${cell == null}" class="cell na" title="Not required">–</span>
+                        <form th:if="${cell != null}"
+                              th:action="@{/requirements/{id}/toggle(id=${cell.id})}"
+                              method="post" style="display:inline">
+                            <button type="submit" class="cell"
+                                    th:classappend="${cell.completed} ? 'done'"
+                                    th:title="${cell.completed} ? 'Done' : 'Pending'">
+                                <svg th:if="${cell.completed}" class="i"><use href="#i-check"/></svg>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(rows)}">
+                    <td th:colspan="${#lists.size(apps) + 1}"
+                        style="text-align:center;padding:36px 12px;color:var(--fg-2)">
+                        No requirements yet. Open an application's details page to add its checklist.
+                    </td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td>Complete</td>
+                    <td class="num" th:each="a : ${apps}"
+                        th:text="${a.completedRequirementsCount} + '/' + ${a.requirementsCount}">0/0</td>
+                </tr>
+                </tfoot>
+            </table>
         </div>
     </div>
 
 </th:block>
-
 </body>
 </html>
