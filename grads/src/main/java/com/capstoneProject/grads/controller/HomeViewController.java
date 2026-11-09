@@ -48,13 +48,17 @@ public class HomeViewController {
                 .orElse(null);
 
         // "decided or submitted" for the intake progress card
-        long sent = all.stream().filter(a -> a.isOpen()).count();
-        long percent = all.isEmpty() ? 0 : (int) Math.round(sent * 100.0 / all.size());
+        long sentCount = all.stream()
+                .filter(a -> a.getStatus() != ApplicationStatus.not_started
+                                    && a.getStatus() != ApplicationStatus.in_progress)
+                .count();
+        int totalCount = all.size();
+        int percent = totalCount == 0 ? 0 : (int) Math.round(sentCount * 100.0 / totalCount);
 
         model.addAttribute("active", "overview");
         model.addAttribute("apps", shown);
         model.addAttribute("nextApp", nextApp);
-        model.addAttribute("sentCount",sent);
+        model.addAttribute("sentCount",sentCount);
         model.addAttribute("totalCount", all.size());
         model.addAttribute("percent", percent);
         model.addAttribute("route", route);

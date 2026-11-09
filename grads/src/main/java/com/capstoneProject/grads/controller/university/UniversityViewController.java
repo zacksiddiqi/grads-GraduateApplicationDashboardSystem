@@ -61,7 +61,7 @@ public class UniversityViewController {
         return "redirect:/universities/view";
     }
 
-    @GetMapping("/{id}/delete")
+    @PostMapping("/{id}/delete")
     public String deleteUni(@PathVariable Integer id){
         //Cannot delete a university that still has applications
         if (applicationRepository.countByUniversityId(id) > 0){

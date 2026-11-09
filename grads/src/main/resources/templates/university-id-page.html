@@ -98,7 +98,7 @@
                     <a class="person" th:href="@{/applications/{id}/details(id=${a.id})}">
                         <span class="who">
                             <b th:text="${a.code}">APP-0001</b>
-                            <span th:text="${a.deadline != null} ? 'Deadline' + ${#temporals.format(a.deadline, 'MMM d, yyyy')} : 'No deadline'">Deadline</span>
+                            <span th:text="${a.deadline != null} ? 'Deadline ' + ${#temporals.format(a.deadline, 'MMM d, yyyy')} : 'No deadline'">Deadline</span>
                         </span>
                         <span class="pill" th:classappend="'t-' + ${a.status}"
                               th:text="${#strings.replace(a.status.toString(), '_', ' ')}">status</span>
