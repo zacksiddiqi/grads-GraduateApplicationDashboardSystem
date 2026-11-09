@@ -16,7 +16,66 @@
     </div>
 
     <h2 class="label-sm section-title">Open</h2>
-    <div class=""
+    <div class="dl">
+        <div class="dl-row" th:each="a : ${openApps}">
+            <div class="date-block">
+                <b th:text="${a.deadline != null} ? ${a.deadline.dayOfMonth} : '—'">1</b>
+                <span th:if="${a.deadline != null}" th:text="${#temporals.format(a.deadline, 'MMM')}">Jan</span>
+            </div>
+            <div>
+                <h3 th:text="${a.university.name}">University</h3>
+                <p>
+                    <span th:text="${a.university.programName != null} ? ${a.university.programName} : '—'"></span>
+                    <span th:if="${a.route != null}"> · <span th:text="${a.route.label}"></span></span>
+                </p>
+            </div>
+            <div class="mini">
+                <div class="bar"><i th:style="'width:' + ${a.requirementsCount > 0 ? a.completedRequirementsCount * 100 / a.requirementsCount : 0} + '%'"></i></div>
+                <div class="bar-ends">
+                    <span><span th:text="${a.completedRequirementsCount}">0</span> / <span th:text="${a.requirementsCount}">0</span></span>
+                    <span>DONE</span>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <span class="pill" th:if="${a.status != null}" th:classappend="'t-' + ${a.status}" th:text="${a.status.label}">status</span>
+                <span class="pill" th:classappend="${a.dueTone}" th:text="${a.dueText}">due</span>
+                <a class="btn" th:href="@{/applications/{id}/details(id=${a.id})}">View</a>
+            </div>
+        </div>
+        <div class="empty" th:if="${#lists.isEmpty(openApps)}">No open Applications</div>
+    </div>
+
+    <h2 class="label-sm section-title">Submitted and Decided</h2>
+    <div class="dl">
+        <div class="dl-row" th:each="a : ${otherApps}">
+            <div class="date-block">
+                <b th:text="${a.deadline != null} ? ${a.deadline.dayOfMonth} : '—'">1</b>
+                <span th:if="${a.deadline != null}" th:text="${#temporals.format(a.deadline, 'MMM')}">Jan</span>
+            </div>
+
+            <div>
+                <h3 th:text="${a.university.name}">University</h3>
+                <p>
+                    <span th:text="${a.university.programName != null} ? ${a.university.programName} : '—'"></span>
+                    <span th:if="${a.route != null}"> · <span th:text="${a.route.label}"></span></span>
+                </p>
+            </div>
+
+            <div class="mini">
+                <div class="bar"><i th:style="'width:' + ${a.requirementsCount > 0 ? a.completedRequirementsCount * 100 / a.requirementsCount : 0} + '%'"></i></div>
+                <div class="bar-ends">
+                    <span><span th:text="${a.completedRequirementsCount}">0</span> / <span th:text="${a.requirementsCount}">0</span></span>
+                    <span>DONE</span>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <span class="pill" th:if="${a.status != null}" th:classappend="'t-' + ${a.status}" th:text="${a.status.label}">status</span>
+                <span class="pill" th:classappend="${a.dueTone}" th:text="${a.dueText}">due</span>
+                <a class="btn" th:href="@{/applications/{id}/details(id=${a.id})}">View</a>
+            </div>
+        </div>
+        <div class="empty" th:if="${#lists.isEmpty(otherApps)}">No open Applications</div>
+    </div>
 
 </th:block>
 

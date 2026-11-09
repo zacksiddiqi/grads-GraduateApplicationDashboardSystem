@@ -35,8 +35,8 @@ public class DeadlinesViewController {
 
         // for open, soonest deadline first, ones w/ no deadline are last
         open.sort(Comparator.comparing(Application::getDeadline,
-                Comparator.nullsLast(Comparator.reverseOrder())));
-
+                Comparator.nullsLast(Comparator.naturalOrder())));
+        // for submitted and decided, most recent deadline first, ones w/ no deadlines are last
         other.sort(Comparator.comparing(Application::getDeadline,
                 Comparator.nullsLast(Comparator.reverseOrder())));
 
