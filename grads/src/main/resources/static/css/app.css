@@ -276,3 +276,4 @@ a.cell-link { text-decoration: none; }
 .form-foot .left { margin-right: auto; }
 .btn[disabled] { opacity: .4; cursor: not-allowed; }
 .btn[disabled]:hover { border-color: var(--line); background: var(--surface-2); }
+
