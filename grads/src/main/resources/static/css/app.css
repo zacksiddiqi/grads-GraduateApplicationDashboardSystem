@@ -277,3 +277,85 @@ a.cell-link { text-decoration: none; }
 .btn[disabled] { opacity: .4; cursor: not-allowed; }
 .btn[disabled]:hover { border-color: var(--line); background: var(--surface-2); }
 
+/* ---------- Documents page ---------- */
+.doc-form{
+  display:grid;
+  grid-template-columns:2fr 1.5fr 1fr 2.5fr;
+  gap:14px;
+  align-items:end;
+}
+.doc-form label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--fg-3);
+}
+.doc-form input,
+.doc-form select{
+  width:100%;
+  font-size:14px;
+  letter-spacing:0;
+  text-transform:none;
+}
+.doc-form .form-foot{
+  grid-column:1 / -1;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+@media (max-width:900px){
+  .doc-form{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .doc-form{grid-template-columns:1fr}
+}
+
+.doc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.doc-row{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface-2, rgba(255,255,255,.02));
+  transition:border-color .2s;
+}
+.doc-row:hover,
+.doc-row[open]{border-color:var(--accent)}
+.doc-row summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  cursor:pointer;
+  list-style:none;
+}
+.doc-row summary::-webkit-details-marker{display:none}
+.doc-row summary::after{
+  content:"›";
+  color:var(--fg-3);
+  font-size:20px;
+  transition:transform .2s;
+}
+.doc-row[open] summary::after{transform:rotate(90deg)}
+.doc-row .who{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.doc-row .who b{font-size:15px}
+.doc-row .who span{font-size:12px;color:var(--fg-3)}
+.doc-body{
+  padding:4px 16px 16px;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:14px;
+}
+.doc-path{
+  margin:12px 0 0;
+  padding:10px 12px;
+  border-radius:8px;
+  background:var(--bg);
+  font-size:12px;
+  color:var(--fg-3);
+  overflow-wrap:anywhere;
+}

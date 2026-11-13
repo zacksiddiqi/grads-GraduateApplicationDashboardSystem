@@ -22,7 +22,7 @@
 
     <section class="card">
         <div class="panel-head"><h3>Add a document</h3></div>
-        <form method="post" th:action="@{/documents/add}" class="form-grid">
+        <form method="post" th:action="@{/documents/add}" class="doc-form">
             <label>Application
                 <select name="applicationId" required>
                     <option th:each="a : ${apps}"
@@ -54,40 +54,40 @@
 
         <p class="empty-note" th:if="${#lists.isEmpty(docs)}">NO DOCUMENTS YET</p>
 
-        <ul class="list">
+        <ul class="doc-list">
             <li th:each="d : ${docs}">
-                <details>
-                    <summary class="person">
-                        <span class="who">
-                            <b th:text="${d.docType}"></b>
-                            <span th:text="${d.application.code} + ' · ' + ${d.application.university.name}"></span>
-                        </span>
+                <details class="doc-row">
+                    <summary>
+                <span class="who">
+                    <b th:text="${d.docType}"></b>
+                    <span th:text="${d.application.code} + ' · ' + ${d.application.university.name}"></span>
+                </span>
                         <span class="pill plain" th:if="${d.version != null}" th:text="${d.version}"></span>
                     </summary>
 
-                    <p class="hint mono" th:text="${d.file_path != null} ? ${d.file_path} : 'No file path saved'"></p>
-                    <a class="btn" th:if="${d.file_path != null && #strings.startsWith(d.file_path, 'http')}"
-                       th:href="${d.file_path}" target="_blank" rel="noopener">Open Link</a>
+                    <div class="doc-body">
+                        <p class="doc-path mono" th:text="${d.file_path != null} ? ${d.file_path} : 'No file path saved'"></p>
 
-                    <form method="post" th:action="@{/documents/{id}/update(id=${d.id})}" class="form-grid">
-                        <label>Document Type
-                            <input type="text" name="docType" th:value="${d.docType}" maxlength="100" required>
-                        </label>
-                        <label>Version
-                            <input type="text" name="version" th:value="${d.version}" maxlength="20">
-                        </label>
-                        <label>File Path or link
-                            <input type="text" name="filePath" th:value="${d.file_path}">
-                        </label>
-                        <div class="form-foot">
-                            <button class="btn" type="submit">Save Changes</button>
-                        </div>
-                    </form>
-
-                    <form method="post" th:action="@{/documents/{id}/delete(id=${d.id})}"
-                          onsubmit="return confirm('Are you sure you want to delete this document?')">
-                        <button class="btn" type="submit">Delete</button>
-                    </form>
+                        <form method="post" th:action="@{/documents/{id}/update(id=${d.id})}" class="doc-form">
+                            <label>Document type
+                                <input type="text" name="docType" th:value="${d.docType}" maxlength="100" required>
+                            </label>
+                            <label>Version
+                                <input type="text" name="version" th:value="${d.version}" maxlength="20">
+                            </label>
+                            <label style="grid-column: 1 / -1">File path or link
+                                <input type="text" name="filePath" th:value="${d.file_path}">
+                            </label>
+                            <div class="form-foot">
+                                <a class="btn" th:if="${d.file_path != null && #strings.startsWith(d.file_path, 'http')}"
+                                   th:href="${d.file_path}" target="_blank" rel="noopener">Open link</a>
+                                <button class="btn danger" type="submit"
+                                        th:formaction="@{/documents/{id}/delete(id=${d.id})}"
+                                        onclick="return confirm('Delete this document?')">Delete</button>
+                                <button class="btn" type="submit">Save changes</button>
+                            </div>
+                        </form>
+                    </div>
                 </details>
             </li>
         </ul>
