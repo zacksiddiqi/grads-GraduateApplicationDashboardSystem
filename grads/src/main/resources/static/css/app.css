@@ -359,3 +359,9 @@ a.cell-link { text-decoration: none; }
   color:var(--fg-3);
   overflow-wrap:anywhere;
 }
+
+/*Clickable headers in the app details*/
+.head-link { color: inherit; text-decoration: none; }
+.head-link::after { content: " →"; color: var(--fg-3); transition: color .15s, margin-left .15s; margin-left: 2px; }
+.head-link:hover { color: var(--accent); }
+.head-link:hover::after { color: var(--accent); margin-left: 6px; }

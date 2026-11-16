@@ -85,7 +85,7 @@
 
     <div class="two">
         <section class="card">
-            <div class="panel-head"><h3>Requirements checklist</h3></div>
+            <div class="panel-head"><h3><a class="head-link" th:href="@{/requirements}">Requirements checklist</a></h3></div>
 
             <div th:if="${#lists.isEmpty(app.requirementsList)}">
                 <p class="empty-note">No requirements yet.</p>
@@ -120,7 +120,7 @@
 
         <section class="card">
             <div class="panel-head">
-                <h3>Recommenders</h3>
+                <h3><a class="head-link" th:href="@{/recommenders}">Recommenders</a></h3>
                 <a class="btn" th:href="@{/recommenders#app-{id}(id=${app.id})}">Add a recommender</a>
             </div>
             <p class="empty-note" th:if="${#lists.isEmpty(app.recommendersList)}">No recommenders yet.</p>
@@ -133,6 +133,7 @@
                 </li>
             </ul>
         </section>
+        
 
     </div>
 

@@ -54,7 +54,7 @@ public class DocumentsViewController {
     }
 
     @PostMapping("/{id}/update")
-    public String update(@RequestParam Integer id,
+    public String update(@PathVariable Integer id,
                          @RequestParam String docType,
                          @RequestParam(required = false) String version,
                          @RequestParam(required = false) String filePath) {
