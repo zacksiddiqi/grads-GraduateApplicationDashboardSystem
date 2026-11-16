@@ -133,7 +133,28 @@
                 </li>
             </ul>
         </section>
-        
+
+        <section class="card">
+            <div class="panel-head">
+                <h3><a class="head-link" th:href="@{/documents}">Documents</a></h3>
+                <a class="btn" th:href="@{/documents(appId=${app.id})}">Add a Document</a>
+            </div>
+
+            <p class="empty-note" th:if="${#lists.isEmpty(app.documentsList)}">No documents yet. Add some.</p>
+
+            <ul class="list">
+                <li th:each="d : ${app.documentsList}">
+                    <a class="person" th:href="@{/documents(appId=${app.id})}">
+                        <span class="who">
+                            <b th:text="${d.docType}"></b>
+                            <span class="mono" th:text="${d.file_path != null} ? ${d.file_path} : 'No file path saved. Please go back and check'"></span>
+                        </span>
+                        <span class="pill plain" th:if="${d.version != null}" th:text="${d.version}"></span>
+                    </a>
+                </li>
+            </ul>
+            <p class="hint">Click a document to open it on the Documents page</p>
+        </section>
 
     </div>
 
