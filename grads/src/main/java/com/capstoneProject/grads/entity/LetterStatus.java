@@ -1,5 +1,8 @@
 package com.capstoneProject.grads.entity;
 
+import lombok.Getter;
+
+@Getter
 public enum LetterStatus {
     not_requested("Not Requested"),
     requested("Requested"),
@@ -9,10 +12,6 @@ public enum LetterStatus {
 
     LetterStatus(String label){
         this.label = label;
-    }
-
-    public String getLabel(){
-        return label;
     }
 
     //not_requested -> requested -> received -> not_requested

@@ -1,3 +1,5 @@
+// These dynamic javascript function were created using AI
+
 document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-action]');
     if (!t) return;
