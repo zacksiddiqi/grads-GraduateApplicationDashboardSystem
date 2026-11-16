@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @Table(name = "App_user")
-public class App_user {
+public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -29,7 +29,7 @@ public class App_user {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    public App_user(String email, String passwordHash, String role) {
+    public AppUser(String email, String passwordHash, String role) {
         this.email = email;
         this.passwordHash = passwordHash;
         this.role = role;
