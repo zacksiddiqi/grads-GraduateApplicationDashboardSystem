@@ -15,7 +15,7 @@
 <!-- Welcome Label-->
     <div class="page-head">
         <div>
-            <h1>Welcome back [username here]!</h1>
+            <h1 th:text="|Welcome back, ${username}!|">Welcome back!</h1>
             <p class="sub" th:if="${nextApp != null}">
                 Next deadline: <strong th:text="${nextApp.university.name}"></strong>
                 <span th:text="${#strings.toLowerCase(nextApp.dueText)}"></span>

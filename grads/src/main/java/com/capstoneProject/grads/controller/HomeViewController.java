@@ -63,6 +63,10 @@ public class HomeViewController {
         int totalCount = all.size();
         int percent = totalCount == 0 ? 0 : (int) Math.round(sentCount * 100.0 / totalCount);
 
+        String email = user.getEmail();
+        String displayName = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+
+        model.addAttribute("username", displayName);
         model.addAttribute("active", "overview");
         model.addAttribute("apps", shown);
         model.addAttribute("nextApp", nextApp);
