@@ -41,7 +41,7 @@ public class AuthController {
         String error = null;
 
         //regex to check if input is in valid email format (name@email.com)
-        if (!cleanEmail.matches("^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$")) {
+        if (!cleanEmail.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             error = "Please enter a valid email address";
         } else if (password.length() < 6){
             error = "password must be at least 6 characters";

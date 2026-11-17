@@ -1,0 +1,163 @@
+<!--*CSS and JS was created with the help of AI*-->
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account · GRADS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+    <style>
+        :root{
+            --bg:#0b0d0c; --surface:#141817; --surface-2:#1b201e; --line:#252b29;
+            --fg:#e9eeeb; --fg-2:#aab3af; --fg-3:#7d8884;
+            --accent:#4be39a; --accent-ink:#05140c; --crit:#ff7266; --warn:#e3b341; --info:#6aa8ff;
+            --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+            --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+            color-scheme:dark;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.55 var(--font);min-height:100vh}
+        .shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+
+        .stage{position:relative;overflow:hidden;padding:44px 5vw;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);isolation:isolate}
+        .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1}
+        .orb.a{width:420px;height:420px;background:#23a566;top:-120px;left:-100px;animation:d1 18s ease-in-out infinite}
+        .orb.b{width:340px;height:340px;background:#3f7fd6;bottom:-100px;right:-60px;animation:d2 22s ease-in-out infinite}
+        @keyframes d1{50%{transform:translate(120px,90px) scale(1.15)}}
+        @keyframes d2{50%{transform:translate(-110px,-70px) scale(1.2)}}
+        .grid-bg{position:absolute;inset:0;z-index:-1;opacity:.3;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 40% 50%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 40% 50%,#000 25%,transparent 75%);animation:g 30s linear infinite}
+        @keyframes g{to{background-position:44px 44px}}
+        .brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:.02em}
+        .brand small{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--fg-3);text-transform:uppercase;margin-top:4px}
+        .logo{width:56px;height:56px}
+        .logo circle{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:110;stroke-dashoffset:110;animation:draw 1.4s .2s ease forwards}
+        @keyframes draw{to{stroke-dashoffset:0}}
+        .hero h1{font-size:clamp(32px,3.8vw,54px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 14px;max-width:14ch;text-wrap:balance}
+        .hero h1 em{font-style:normal;color:var(--accent)}
+        .hero p{color:var(--fg-2);max-width:44ch;margin:0}
+        .chips{display:flex;gap:10px;flex-wrap:wrap}
+        .chip{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);border:1px solid var(--line);background:rgba(20,24,23,.7);padding:6px 12px;border-radius:8px;animation:float 7s ease-in-out infinite}
+        .chip:nth-child(2){animation-delay:-2s}.chip:nth-child(3){animation-delay:-4s}
+        @keyframes float{50%{transform:translateY(-8px)}}
+
+        .auth{display:grid;place-items:center;padding:40px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+        .card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+        @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+        h2{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+        .sub{color:var(--fg-2);margin:0 0 22px}
+        form{display:grid;gap:16px}
+        label{display:grid;gap:6px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+        .wrap{position:relative}
+        input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:11px;padding:13px 14px;font:500 15px var(--font);letter-spacing:0;text-transform:none;outline:none;transition:border-color .2s,box-shadow .2s}
+        input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(75,227,154,.2)}
+        .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--fg-3);cursor:pointer;font:600 11px var(--mono);padding:8px;letter-spacing:.08em}
+        .eye:hover{color:var(--fg)}
+        .meter{display:flex;gap:4px;margin-top:2px}
+        .meter i{flex:1;height:4px;border-radius:9px;background:var(--surface-2);transition:background .3s}
+        .meter[data-s="1"] i:nth-child(-n+1){background:var(--crit)}
+        .meter[data-s="2"] i:nth-child(-n+2){background:var(--warn)}
+        .meter[data-s="3"] i:nth-child(-n+3){background:var(--info)}
+        .meter[data-s="4"] i{background:var(--accent)}
+        .meter-t{font:12px var(--mono);color:var(--fg-3);letter-spacing:0;text-transform:none;margin-top:4px}
+        .go{border:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--font);padding:14px;cursor:pointer;transition:transform .15s,box-shadow .25s}
+        .go:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px var(--accent)}
+        .msg{border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px;border:1px solid}
+        .msg.err{color:var(--crit);border-color:rgba(255,114,102,.4);background:rgba(255,114,102,.08)}
+        .alt{margin:20px 0 0;text-align:center;color:var(--fg-2);font-size:14px}
+        .alt a{color:var(--accent);text-decoration:none;font-weight:600}
+        .alt a:hover{text-decoration:underline}
+        :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+        @media (max-width:900px){
+            .shell{grid-template-columns:minmax(0,1fr)}
+            .stage{border-right:0;border-bottom:1px solid var(--line);padding-block:28px;gap:20px}
+            .chips{display:none}
+        }
+        @media (prefers-reduced-motion:reduce){
+            *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+        }
+    </style>
+</head>
+<body>
+
+<div class="shell">
+    <section class="stage">
+        <div class="orb a"></div><div class="orb b"></div><div class="grid-bg"></div>
+
+        <div class="brand">
+            <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/></svg>
+            <div>GRADS<small>Application Tracker</small></div>
+        </div>
+
+        <div class="hero">
+            <h1>Start tracking, <em>today.</em></h1>
+            <p> Create an account to keep your university applications, deadlines, requirements and documents together in one place.</p>
+        </div>
+
+        <div class="chips" aria-hidden="true">
+            <span class="chip">Universities</span>
+            <span class="chip">Deadline</span>
+            <span class="chip">Requirements</span>
+            <span class="chip">Recommenders</span>
+            <span class="chip">Documents</span>
+        </div>
+    </section>
+
+    <main class="auth">
+        <div class="card">
+            <h2>Create your account</h2>
+            <p class="sub">Sign up to start tracking.</p>
+
+            <p class="msg err" th:if="${error}" th:text="${error}"></p>
+
+            <form method="post" th:action="@{/register}">
+                <label>Email
+                    <input type="email" name="email" th:value="${email}" autocomplete="email" required autofocus>
+                </label>
+                <label>Password
+                    <div class="wrap">
+                        <input type="password" name="password" id="pw" minlength="6" autocomplete="new-password" required>
+                        <button type="button" class="eye" id="eye">SHOW</button>
+                    </div>
+                    <div class="meter" id="meter" data-s="0"><i></i><i></i><i></i><i></i></div>
+                    <div class="meter-t" id="mt">Use at least 6 characters</div>
+                </label>
+                <label>Confirm Password
+                    <input type="password" name="confirm" id="confirm" minlength="6" autocomplete="new-password" required>
+                </label>
+                <button class="go" type="submit">Create account</button>
+            </form>
+            <p class="alt">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+
+        </div>
+    </main>
+
+</div>
+<script>
+    var pw = document.getElementById('pw');
+    var eye = document.getElementById('eye');
+    var meter = document.getElementById('meter');
+    var mt = document.getElementById('mt');
+    var labels = ['Use at least 8 characters', 'Weak', 'Fair', 'Good', 'Strong'];
+
+    eye.addEventListener('click', function () {
+        var show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        document.getElementById('confirm').type = show ? 'text' : 'password';
+        eye.textContent = show ? 'HIDE' : 'SHOW';
+    });
+
+    pw.addEventListener('input', function () {
+        var v = pw.value, s = 0;
+        if (v.length >= 8) s++;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+        if (/\d/.test(v)) s++;
+        if (/[^A-Za-z0-9]/.test(v) || v.length >= 14) s++;
+        if (v && s === 0) s = 1;
+        meter.dataset.s = v ? s : 0;
+        mt.textContent = labels[v ? s : 0];
+    });
+</script>
+</body>
+</html>

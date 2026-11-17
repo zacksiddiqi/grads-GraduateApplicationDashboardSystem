@@ -28,9 +28,9 @@
         @keyframes d2{50%{transform:translate(-110px,-70px) scale(1.2)}}
         .grid-bg{position:absolute;inset:0;z-index:-1;opacity:.3;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 40% 50%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 40% 50%,#000 25%,transparent 75%);animation:g 30s linear infinite}
         @keyframes g{to{background-position:44px 44px}}
-        .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.02em}
-        .brand small{display:block;font:500 9.5px var(--mono);letter-spacing:.14em;color:var(--fg-3);text-transform:uppercase;margin-top:3px}
-        .logo{width:40px;height:40px}
+        .brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:.02em}
+        .brand small{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--fg-3);text-transform:uppercase;margin-top:4px}
+        .logo{width:56px;height:56px}
         .logo circle{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:110;stroke-dashoffset:110;animation:draw 1.4s .2s ease forwards}
         @keyframes draw{to{stroke-dashoffset:0}}
         .hero h1{font-size:clamp(32px,3.8vw,54px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 14px;max-width:14ch;text-wrap:balance}
@@ -81,7 +81,8 @@
         <div class="orb a"></div><div class="orb b"></div><div class="grid-bg"></div>
 
         <div class="brand">
-            <div>GRADS<small>Application Tracker</small></div>
+            <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#4be39a" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="#4be39a" fill-opacity=".16" stroke="#4be39a" stroke-opacity=".5" stroke-width="1.5"/><circle cx="29" cy="11.5" r="2.6" fill="#4be39a"/></svg>
+            <div>GRADS<small>Graduate Application Dashboard System</small></div>
         </div>
 
         <div class="hero">
@@ -91,8 +92,10 @@
         </div>
 
         <div class="chips" aria-hidden="true">
+            <span class="chip">Universities</span>
             <span class="chip">Deadline</span>
             <span class="chip">Requirements</span>
+            <span class="chip">Recommenders</span>
             <span class="chip">Documents</span>
         </div>
     </section>
@@ -103,8 +106,8 @@
             <p class="sub">Sign in to see your applications</p>
 
             <p class="msg err" th:if="${param.error}">Wrong email or password.</p>
-            <p class="msg err" th:if="${param.logout}">You have been signed out.</p>
-            <p class="msg err" th:if="${param.registered}">Account Created. Sign in below.</p>
+            <p class="msg ok" th:if="${param.logout}">You have been signed out.</p>
+            <p class="msg ok" th:if="${param.registered}">Account Created. Sign in below.</p>
 
             <form method="post" th:action="@{/login}">
                 <label>Email
@@ -118,6 +121,7 @@
                 </label>
                 <button class="go" type="submit">Sign in</button>
             </form>
+
             <p class="alt">No account yet? <a th:href="@{/register}">Create one</a></p>
         </div>
     </main>
