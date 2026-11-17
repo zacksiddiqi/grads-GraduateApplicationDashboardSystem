@@ -5,6 +5,7 @@ import com.capstoneProject.grads.entity.Application;
 import com.capstoneProject.grads.entity.ApplicationStatus;
 import com.capstoneProject.grads.entity.RouteType;
 import com.capstoneProject.grads.entity.University;
+import com.capstoneProject.grads.repository.AppUserRepository;
 import com.capstoneProject.grads.repository.ApplicationRepository;
 import com.capstoneProject.grads.repository.UniversityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -31,6 +33,9 @@ public class ApplicationViewController {
 
     @Autowired
     private UniversityRepository universityRepository;
+
+    @Autowired
+    private AppUserRepository appUserRepository;
 
     //viewing all applications can now be done by going to homepage
     @GetMapping("/view")
@@ -69,7 +74,8 @@ public class ApplicationViewController {
                                     @RequestParam(required = false) ApplicationStatus status,
                                     @RequestParam(required = false) LocalDate deadline,
                                     @RequestParam(required = false) RouteType route,
-                                    @RequestParam(required = false) BigDecimal fee){
+                                    @RequestParam(required = false) BigDecimal fee,
+                                    Principal principal){
 
         University university;
         if ("new".equals(universityId)) {
@@ -92,6 +98,7 @@ public class ApplicationViewController {
 
         Application app = new Application();
         app.setUniversity(university);
+        app.setUser(appUserRepository.findByEmail(principal.getName()).orElse(null));
         autoApplyFields(app, status, deadline, route, fee);
 
         applicationRepository.save(app);

@@ -45,6 +45,11 @@ public class Application {
     @Column(precision = 5, scale = 2)
     private BigDecimal fee;
 
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private AppUser user;
+
 
     @JsonIgnore
     @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
