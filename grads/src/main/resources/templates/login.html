@@ -1,0 +1,139 @@
+<!--*CSS and JS was created with the help of AI*-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · GRADS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+    <style>
+        :root{
+            --bg:#0b0d0c; --surface:#141817; --surface-2:#1b201e; --line:#252b29;
+            --fg:#e9eeeb; --fg-2:#aab3af; --fg-3:#7d8884;
+            --accent:#4be39a; --accent-ink:#05140c; --crit:#ff7266;
+            --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+            --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+            color-scheme:dark;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.55 var(--font);min-height:100vh}
+        .shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+
+        /* brand side */
+        .stage{position:relative;overflow:hidden;padding:44px 5vw;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);isolation:isolate}
+        .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1}
+        .orb.a{width:420px;height:420px;background:#23a566;top:-120px;left:-100px;animation:d1 18s ease-in-out infinite}
+        .orb.b{width:340px;height:340px;background:#3f7fd6;bottom:-100px;right:-60px;animation:d2 22s ease-in-out infinite}
+        @keyframes d1{50%{transform:translate(120px,90px) scale(1.15)}}
+        @keyframes d2{50%{transform:translate(-110px,-70px) scale(1.2)}}
+        .grid-bg{position:absolute;inset:0;z-index:-1;opacity:.3;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 40% 50%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 40% 50%,#000 25%,transparent 75%);animation:g 30s linear infinite}
+        @keyframes g{to{background-position:44px 44px}}
+        .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.02em}
+        .brand small{display:block;font:500 9.5px var(--mono);letter-spacing:.14em;color:var(--fg-3);text-transform:uppercase;margin-top:3px}
+        .logo{width:40px;height:40px}
+        .logo circle{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:110;stroke-dashoffset:110;animation:draw 1.4s .2s ease forwards}
+        @keyframes draw{to{stroke-dashoffset:0}}
+        .hero h1{font-size:clamp(32px,3.8vw,54px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 14px;max-width:14ch;text-wrap:balance}
+        .hero h1 em{font-style:normal;color:var(--accent)}
+        .hero p{color:var(--fg-2);max-width:44ch;margin:0}
+        .chips{display:flex;gap:10px;flex-wrap:wrap}
+        .chip{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);border:1px solid var(--line);background:rgba(20,24,23,.7);padding:6px 12px;border-radius:8px;animation:float 7s ease-in-out infinite}
+        .chip:nth-child(2){animation-delay:-2s}.chip:nth-child(3){animation-delay:-4s}
+        @keyframes float{50%{transform:translateY(-8px)}}
+
+        /* form side */
+        .auth{display:grid;place-items:center;padding:40px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+        .card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+        @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+        h2{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+        .sub{color:var(--fg-2);margin:0 0 22px}
+        form{display:grid;gap:16px}
+        label{display:grid;gap:6px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+        .wrap{position:relative}
+        input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:11px;padding:13px 14px;font:500 15px var(--font);letter-spacing:0;text-transform:none;outline:none;transition:border-color .2s,box-shadow .2s}
+        input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(75,227,154,.2)}
+        .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--fg-3);cursor:pointer;font:600 11px var(--mono);padding:8px;letter-spacing:.08em}
+        .eye:hover{color:var(--fg)}
+        .go{border:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--font);padding:14px;cursor:pointer;transition:transform .15s,box-shadow .25s}
+        .go:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px var(--accent)}
+        .msg{border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px;border:1px solid}
+        .msg.err{color:var(--crit);border-color:rgba(255,114,102,.4);background:rgba(255,114,102,.08)}
+        .msg.ok{color:var(--accent);border-color:rgba(75,227,154,.4);background:rgba(75,227,154,.08)}
+        .alt{margin:20px 0 0;text-align:center;color:var(--fg-2);font-size:14px}
+        .alt a{color:var(--accent);text-decoration:none;font-weight:600}
+        .alt a:hover{text-decoration:underline}
+        :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+        @media (max-width:900px){
+            .shell{grid-template-columns:minmax(0,1fr)}
+            .stage{border-right:0;border-bottom:1px solid var(--line);padding-block:28px;gap:20px}
+            .chips{display:none}
+        }
+        @media (prefers-reduced-motion:reduce){
+            *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+        }
+    </style>
+</head>
+<body>
+
+<div class="shell">
+    <section class="stage">
+        <div class="orb a"></div><div class="orb b"></div><div class="grid-bg"></div>
+
+        <div class="brand">
+            <div>GRADS<small>Application Tracker</small></div>
+        </div>
+
+        <div class="hero">
+            <h1>Every deadline, <em>one place.</em></h1>
+            <p> Track Universities, requirements, recommenders, and documents for each Graduate Application,
+                from the first draft to submission.</p>
+        </div>
+
+        <div class="chips" aria-hidden="true">
+            <span class="chip">Deadline</span>
+            <span class="chip">Requirements</span>
+            <span class="chip">Documents</span>
+        </div>
+    </section>
+
+    <main class="auth">
+        <div class="card">
+            <h2>Welcome Back!</h2>
+            <p class="sub">Sign in to see your applications</p>
+
+            <p class="msg err" th:if="${param.error}">Wrong email or password.</p>
+            <p class="msg err" th:if="${param.logout}">You have been signed out.</p>
+            <p class="msg err" th:if="${param.registered}">Account Created. Sign in below.</p>
+
+            <form method="post" th:action="@{/login}">
+                <label>Email
+                    <input type="email" name="username" autocomplete="email" required autofocus>
+                </label>
+                <label>Password
+                    <div class="wrap">
+                        <input type="password" name="password" id="pw" autocomplete="current-password" required>
+                        <button type="button" class="eye" id="eye">SHOW</button>
+                    </div>
+                </label>
+                <button class="go" type="submit">Sign in</button>
+            </form>
+            <p class="alt">No account yet? <a th:href="@{/register}">Create one</a></p>
+        </div>
+    </main>
+
+</div>
+
+<script>
+    var pw = document.getElementById('pw');
+    var eye = document.getElementById('eye');
+    eye.addEventListener('click', function (){
+        var show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        eye.textContent = show ? 'HIDE' : 'SHOW';
+    });
+
+</script>
+
+</body>
+</html>
