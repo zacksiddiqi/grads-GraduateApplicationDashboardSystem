@@ -3,9 +3,9 @@ package com.capstoneProject.grads.repository;
 import com.capstoneProject.grads.entity.Application;
 import com.capstoneProject.grads.entity.ApplicationStatus;
 import com.capstoneProject.grads.entity.RouteType;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.support.AbstractPlatformTransactionManager;
 
 import java.util.List;
 
@@ -24,5 +24,7 @@ public interface ApplicationRepository extends JpaRepository<Application, Intege
     List<Application> findByStatusInOrderByDeadlineAsc(List<ApplicationStatus> statuses);
     // everything else (submitted, interview, accepted, rejected), latest first
     List<Application> findByStatusNotInOrderByDeadlineDesc(List<ApplicationStatus> statuses);
+    //used to filter out applications that do not belong to the user
+    List<Application> findByUserId(Integer userId, Sort id);
 
 }
