@@ -90,7 +90,7 @@ public class UniversityViewController {
             universityRepository.save(uni);
 
         }
-        return "redirect:/universities/" + id + "/view";
+        return "redirect:/universities/view";
     }
 
     //helper method for setting and applying uni fields
