@@ -63,6 +63,7 @@ public class DocumentsViewController {
             doc.setDocType(docType.trim());
             doc.setVersion(clean(version));
             doc.setFile_path(clean(filePath));
+
             documentRepository.save(doc);
         }
         return "redirect:/documents";
